@@ -146,7 +146,7 @@ const jP = at(jS);
 const sidingPts = [[jP.x, jP.y], [jP.x + 40, jP.y + 40], [jP.x + 100, jP.y + 84], [jP.x + 180, jP.y + 104], [jP.x + 255, jP.y + 108]];
 const sidingPath = el('path', { d: catmull(sidingPts), fill: 'none', stroke: 'none' }, railG);
 const SL = sidingPath.getTotalLength();
-const sidingG = el('g', { class: 'station siding', tabindex: 0, role: 'button', 'aria-label': 'The siding: 15 pull requests in review', 'data-scene': 'siding' }, stG);
+const sidingG = el('g', { class: 'station siding', tabindex: 0, role: 'button', 'aria-label': `The siding: ${window.REVIEW.reduce((t, r) => t + r.n, 0)} pull requests in review`, 'data-scene': 'siding' }, stG);
 sidingG.appendChild(railsAlong(sidingPath, SL, { step: 10 }));
 {
   const e = sidingPath.getPointAtLength(SL);
@@ -158,20 +158,20 @@ sidingG.appendChild(railsAlong(sidingPath, SL, { step: 10 }));
   el('circle', { cx: sx, cy: sy - 57, r: 4.5, fill: SIGNAL, class: 'sig-red' }, sidingG);
   el('circle', { cx: sx, cy: sy - 44, r: 4.5, fill: '#2b3a36' }, sidingG);
   el('circle', { cx: sx, cy: sy - 57, r: 22, fill: SIGNAL, opacity: .12 }, sidingG);
-  // wagons, one per repo
-  const wag = [['kubescape', 7], ['adk', 3], ['volcano', 3], ['llm4s', 2]];
-  wag.forEach(([name, n], i) => {
-    const s = SL - 34 - i * 66, p = sidingPath.getPointAtLength(s), q = sidingPath.getPointAtLength(s + 1);
+  // wagons, one per repo with open pull requests
+  const wag = window.REVIEW, gap = Math.min(66, (SL - 40) / wag.length);
+  wag.forEach((r, i) => {
+    const s = SL - 30 - i * gap, p = sidingPath.getPointAtLength(s), q = sidingPath.getPointAtLength(s + 1);
     let a = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
     if (Math.cos(a * Math.PI / 180) < 0) a += 180;
     const w = el('g', { transform: `translate(${p.x.toFixed(1)},${p.y.toFixed(1)}) rotate(${a.toFixed(1)})` }, sidingG);
-    w.appendChild(rc.rectangle(-28, -30, 56, 24, ink({ fill: i % 2 ? '#2f4f4c' : '#3b4b3d', fillStyle: 'solid', strokeWidth: 1.3 })));
-    w.appendChild(rc.circle(-16, -4, 9, ink({ strokeWidth: 1.2, fill: DEEP, fillStyle: 'solid' })));
-    w.appendChild(rc.circle(16, -4, 9, ink({ strokeWidth: 1.2, fill: DEEP, fillStyle: 'solid' })));
-    label(w, 0, -12, n, 'wagon-n');
-    label(w, 0, 24, name, 'wagon-l');
+    const hw = Math.min(28, gap / 2 - 3);
+    w.appendChild(rc.rectangle(-hw, -28, hw * 2, 22, ink({ fill: i % 2 ? '#2f4f4c' : '#3b4b3d', fillStyle: 'solid', strokeWidth: 1.3 })));
+    w.appendChild(rc.circle(-hw + 10, -4, 8, ink({ strokeWidth: 1.2, fill: DEEP, fillStyle: 'solid' })));
+    w.appendChild(rc.circle(hw - 10, -4, 8, ink({ strokeWidth: 1.2, fill: DEEP, fillStyle: 'solid' })));
+    label(w, 0, -11, r.n, 'wagon-n');
   });
-  label(sidingG, e.x + 48, e.y + 30, '15 in review', 'label small', 'start');
+  label(sidingG, e.x + 48, e.y + 30, `${window.REVIEW.reduce((t, r) => t + r.n, 0)} in review`, 'label small', 'start');
 }
 
 // ---------- stations ----------
@@ -189,6 +189,23 @@ const kinds = {
     el('circle', { cx: 48, cy: -14, r: 3, fill: '#ffe3a1' }, g);
     label(g, 66, -102, 'z', 'zz').setAttribute('class', 'zz');
     label(g, 78, -116, 'z', 'zz').setAttribute('class', 'zz z2');
+  },
+  scanner(g) { // Kubescape: a watchtower with a sweeping searchlight
+    const beam = el('g', { class: 'beam' }, g);
+    el('path', { d: 'M0 -92 L-120 -150 L-110 -118 Z', fill: 'url(#beamfill)', opacity: .9 }, beam);
+    if (!reduce) el('animateTransform', { attributeName: 'transform', type: 'rotate', values: '-18 0 -92; 22 0 -92; -18 0 -92', dur: '7s', repeatCount: 'indefinite' }, beam);
+    g.appendChild(rc.line(-22, 0, -12, -70, ink({ strokeWidth: 1.4 })));
+    g.appendChild(rc.line(22, 0, 12, -70, ink({ strokeWidth: 1.4 })));
+    g.appendChild(rc.line(-18, -24, 16, -48, ink({ strokeWidth: .9, stroke: SOFT })));
+    g.appendChild(rc.line(18, -24, -16, -48, ink({ strokeWidth: .9, stroke: SOFT })));
+    g.appendChild(rc.rectangle(-24, -96, 48, 28, ink({ fill: '#1d4142', fillStyle: 'solid' })));
+    g.appendChild(rc.polygon([[-30, -96], [0, -114], [30, -96]], ink({ fill: '#2a4f4d', fillStyle: 'hachure', hachureGap: 4 })));
+    el('rect', { x: -16, y: -90, width: 32, height: 14, fill: LAMP, class: 'win' }, g);
+    el('circle', { cx: 0, cy: -92, r: 4, fill: '#ffe3a1' }, g);
+    label(g, 0, -60, '6', 'sign-n');
+    // a small shield on the side: it's a security scanner
+    g.appendChild(rc.path('M34 -40 L50 -46 L66 -40 Q66 -16 50 -8 Q34 -16 34 -40 Z', ink({ fill: '#2f6f55', fillStyle: 'solid', strokeWidth: 1.2 })));
+    el('path', { d: 'M43 -28 l5 5 l9 -11', stroke: CHALK, 'stroke-width': 2.2, fill: 'none', 'stroke-linecap': 'round' }, g);
   },
   fort(g) { // unused: a station house with a clock
     g.appendChild(rc.rectangle(-56, -58, 112, 58, ink({ fill: '#1d4142', fillStyle: 'solid' })));
@@ -422,6 +439,7 @@ if (wrap.scrollWidth > wrap.clientWidth + 4) wrap.scrollLeft = 0;
 const scenes = G('scenes');
 let openId = null, lastFocus = null;
 const sceneIds = [...window.STATIONS.map(s => s.id), 'siding'];
+// timetable lists built from data.js
 function showScene(id) {
   if (openId === id) return;
   if (openId) G('scene-' + openId).hidden = true;
@@ -509,8 +527,8 @@ async function tour() {
       document.querySelectorAll('.station.here').forEach(n => n.classList.remove('here'));
       stationEls[st.id].classList.add('here');
       say(st.tour);
-      await wait(st.id === 'llm4s' ? 2600 : 2400, tok);
-      if (st.id === 'llm4s') { sidingG.classList.add('here'); say('And on the siding, 15 more wait for review: Kubescape, Google ADK, Volcano and llm4s.'); await wait(2600, tok); }
+      await wait(st.id === 'kubescape' ? 2800 : 2400, tok);
+      if (st.id === 'kubescape') { sidingG.classList.add('here'); say('And on the siding, 16 more wait for review, at Kubescape, llm4s, Google ADK, Volcano, Google Cloud and Vercel AI.'); await wait(2600, tok); }
     }
     say("That's the line. Pick any station to open its ticket.");
     await wait(2600, tok);
@@ -527,6 +545,13 @@ document.querySelectorAll('.copy-btn').forEach(b => b.addEventListener('click', 
   catch { b.textContent = 'select it above'; }
   setTimeout(() => (b.textContent = 'copy'), 1800);
 }));
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const openUrl = r => `https://github.com/${r.repo}/pulls?q=is%3Apr+is%3Aopen+author%3ADrakaarys`;
+const kubeUrl = n => `https://github.com/kubescape/kubescape/pull/${n}`;
+G('kube-list').innerHTML = window.KUBE.map(g => `<li><h4>${esc(g.group)}</h4><ul>${g.prs.map(p => `<li><a href="${kubeUrl(p.n)}" target="_blank" rel="noopener"><span class="t-num">#${p.n}</span>${esc(p.line)}</a></li>`).join('')}</ul></li>`).join('');
+G('tt-kube').innerHTML = window.KUBE.flatMap(g => g.prs).map(p => `<li><a href="${kubeUrl(p.n)}" target="_blank" rel="noopener"><span class="t-num">#${p.n}</span><span class="t-line">${esc(p.line)}</span><small>kubescape</small></a></li>`).join('');
+G('siding-list').innerHTML = window.REVIEW.map(r => `<li><a href="${openUrl(r)}" target="_blank" rel="noopener"><b>${r.n}</b><span>${esc(r.repo)}</span><small>${esc(r.what)}</small></a></li>`).join('');
+G('tt-wagons').innerHTML = window.REVIEW.map(r => `<li><a href="${openUrl(r)}" target="_blank" rel="noopener"><b>${r.n}</b>${esc(r.repo)}</a></li>`).join('');
 G('tt-tags').innerHTML = window.PRS.map(p => `<li><a href="https://github.com/llm4s/llm4s/pull/${p.n}" target="_blank" rel="noopener"><span class="t-num">#${p.n}</span><span class="t-line">${p.line}</span><small>${p.short}</small></a></li>`).join('');
 // a shooting star now and then
 if (!reduce) setInterval(() => { if (!document.hidden && Math.random() < .5) { shoot.classList.remove('go'); void shoot.getBoundingClientRect(); shoot.classList.add('go'); } }, 7000);

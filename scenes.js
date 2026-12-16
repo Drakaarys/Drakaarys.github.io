@@ -375,5 +375,6 @@ const ossInit = once(() => {
 });
 S.llm4s = () => ossInit();
 S.siding = () => {};
+S.kubescape = () => {};
 S.terminus = () => {};
 }

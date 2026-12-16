@@ -473,6 +473,21 @@ body.touring .hint, body.riding .hint { opacity: 0; }
   .tt-train { scale: .75; }
 }
 
+
+/* Kubescape ticket and timetable bits */
+.kube-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.kube-list h4 { margin: 0 0 8px; font: 700 18px var(--hand); }
+.kube-list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.kube-list a { display: grid; grid-template-columns: 4.2em minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 10px 14px; border: 1.5px solid var(--ink); border-radius: 10px; background: #fffaf0; text-decoration: none; font-size: 15px; line-height: 1.45; transition: transform .25s cubic-bezier(.3, 1.6, .5, 1), box-shadow .2s; }
+.kube-list a:hover { transform: translateX(4px); box-shadow: 3px 3px 0 var(--ink); }
+.kube-list .t-num { font: 700 16px var(--hand); color: #2f6f55; }
+.sub-sign.llm, .sub-sign.kube { margin-top: 0; }
+.sub-sign.kube { margin-top: 30px; }
+.sub-sign.llm::before, .sub-sign.kube::before { background: var(--go); box-shadow: 0 0 12px var(--go); animation: none; }
+.luggage.kube a { background: #cfe3d4; }
+.luggage.kube a:hover { background: #dbece0; }
+.luggage.kube .t-num { color: #2f6f55; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
