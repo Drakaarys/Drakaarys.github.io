@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anant Sharma</title>
+<meta name="claude:search" content="A personal portfolio drawn as a hand-inked night railway map. A little train rides between stations for school, work, projects and open-source pull requests, and each station opens a ticket with a small interactive demo. Below the map, a plain timetable lists everything for a quick read.">
+<meta name="description" content="Anant Sharma builds AI products and fixes open-source agent libraries. This is the night train through all of it.">
+<meta property="og:title" content="Anant Sharma">
+<meta property="og:description" content="I build AI products and fix open-source agent libraries, mostly late at night. Ride the night train through all of it.">
+<meta property="og:image" content="https://drakaarys.github.io/assets/me-wide.jpg">
+<meta property="og:url" content="https://drakaarys.github.io/">
+<link rel="canonical" href="https://drakaarys.github.io/">
+<meta name="theme-color" content="#0f2526">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2526'/%3E%3Crect x='14' y='20' width='36' height='22' rx='4' fill='none' stroke='%23efe7d6' stroke-width='3'/%3E%3Crect x='19' y='25' width='8' height='7' fill='%23ffc95e'/%3E%3Crect x='31' y='25' width='8' height='7' fill='%23ffc95e'/%3E%3Ccircle cx='22' cy='46' r='3.5' fill='%23efe7d6'/%3E%3Ccircle cx='42' cy='46' r='3.5' fill='%23efe7d6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Kalam:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="town" aria-label="The night train map">
+  <nav class="menu" aria-label="Quick links">
+    <a id="resume-link" href="#" target="_blank" rel="noopener" hidden>Resume</a>
+    <a href="https://github.com/Drakaarys" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/anant-sharma-70a961322/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:sharmanant06@gmail.com">Email</a>
+  </nav>
+
+  <header class="intro">
+    <div class="intro-head">
+      <button class="me" type="button" data-open="terminus" aria-label="About me: ride to the last station">
+        <img src="assets/me.jpg" alt="Anant holding a camera in front of a mirror" width="64" height="64">
+      </button>
+      <h1>Hi, I'm Anant.</h1>
+    </div>
+    <p>I study CS at IIITM Gwalior, build AI products, and fix bugs in open-source agent libraries, mostly late at night. This is the night train through all of it.</p>
+  </header>
+
+  <div class="mapwrap" id="mapwrap">
+    <svg id="map" viewBox="0 0 1600 1000" role="group" aria-labelledby="map-title">
+      <title id="map-title">A hand-drawn railway at night. Stations: the Engine Shed, villow AI, Mercor, llm4s Junction with a siding of pull requests in review, Trophy Halt, InterVue, Nova, PaperPlanes, and the terminus.</title>
+      <defs>
+        <radialGradient id="glow"><stop offset="0" stop-color="#ffc95e" stop-opacity=".55"/><stop offset=".45" stop-color="#ffc95e" stop-opacity=".14"/><stop offset="1" stop-color="#ffc95e" stop-opacity="0"/></radialGradient>
+        <radialGradient id="moonglow"><stop offset="0" stop-color="#efe7d6" stop-opacity=".22"/><stop offset="1" stop-color="#efe7d6" stop-opacity="0"/></radialGradient>
+        <radialGradient id="headlamp" cx="0" cy=".5" r="1"><stop offset="0" stop-color="#ffe3a1" stop-opacity=".5"/><stop offset="1" stop-color="#ffe3a1" stop-opacity="0"/></radialGradient>
+      </defs>
+      <g id="sky"></g>
+      <g id="ground"></g>
+      <g id="rails"></g>
+      <g id="stations"></g>
+      <g id="smoke"></g>
+      <g id="train"></g>
+    </svg>
+  </div>
+
+  <p class="hint" aria-hidden="true">pick a station
+    <svg viewBox="0 0 90 40" width="90" height="40"><path d="M4 8 C 30 4, 60 10, 82 30 M70 30 L83 31 L80 18"/></svg>
+  </p>
+  <div class="dock">
+    <button class="tour-btn" id="tour-btn" type="button">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5 L19 12 L7 19.5 Z"/></svg>
+      board the night train
+    </button>
+    <a class="scrollcue" href="#timetable">or read the timetable</a>
+  </div>
+  <div class="tour-cap" id="tour-cap" hidden role="status" aria-live="polite">
+    <span id="tour-cap-text"></span>
+    <button class="tour-stop" id="tour-stop" type="button">get off</button>
+  </div>
+</main>
+
+<!-- ============ SCENES (one ticket per station) ============ -->
+<div class="scenes" id="scenes" hidden>
+
+<section class="scene" id="scene-shed" hidden aria-labelledby="t-shed">
+  <div class="ticket">
+    <div class="stub"><span>platform 0 · where the line starts</span><button class="back" data-back type="button">back to the map</button></div>
+    <div class="grid">
+      <div class="copy">
+        <h2 id="t-shed">The Engine Shed</h2>
+        <p class="when">B.Tech, Computer Science and Engineering · Aug 2024 to May 2028</p>
+        <p>Every train starts in a shed. This engine is being built at ABV-IIITM, where I hold a CGPA of <b>8.21/10</b>.</p>
+        <p class="chips-label">Coursework</p>
+        <ul class="chips"><li>Data Structures and Algorithms</li><li>Object-Oriented Design</li><li>Software Development Lifecycle</li><li>Database Systems</li><li>Operating Systems</li><li>Computer Networks</li></ul>
+        <p>Off the timetable, I help run things on campus and off it.</p>
+      </div>
+      <div class="stage">
+        <div class="board" id="board" aria-label="Departures board of what I've run">
+          <div class="board-head"><span>Departures</span><span id="board-clock">23:47</span></div>
+          <ol id="board-rows"></ol>
+        </div>
+        <ul class="plain-list">
+          <li><b>Infotsav '24</b>, event management: ran scheduling and logistics for a 1000+ attendee annual fest.</li>
+          <li><b>IEEE Student Branch, ABV-IIITM</b>: helped run technical events, including Hacksagon, a 1000+ participant hackathon.</li>
+          <li><b>SGM Social Initiative</b>, 2024 to 2025: taught math, English and life skills to underprivileged kids every week.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="scene-trophy" hidden aria-labelledby="t-trophy">
+  <div class="ticket">
+    <div class="stub"><span>platform 4</span><button class="back" data-back type="button">back to the map</button></div>
+    <div class="grid">
+      <div class="copy">
+        <h2 id="t-trophy">Trophy Halt</h2>
+        <p class="when">Hackathons and competitive programming</p>
+        <p>A short stop with a shelf of trophies and a signal tower that keeps my ratings.</p>
+        <p>Two of the hackathons were international. Smart India Hackathon is the national one, where we placed 6th in 2024.</p>
+        <p class="links"><a href="https://leetcode.com/u/Drakaryz/" target="_blank" rel="noopener">LeetCode profile</a> <a href="https://codeforces.com/profile/Drakaryz" target="_blank" rel="noopener">Codeforces profile</a></p>
+      </div>
+      <div class="stage">
+        <ul class="shelf">
+          <li><span class="cup" data-place="2"></span><b>2nd</b><span>VolHack</span><small>international</small></li>
+          <li><span class="cup" data-place="4"></span><b>4th</b><span>AI Builders Hackathon</span><small>international</small></li>
+          <li><span class="cup" data-place="6"></span><b>6th</b><span>Smart India Hackathon 2024</span><small>national</small></li>
+        </ul>
+        <div class="meters">
+          <div class="meter">
+            <p><b>LeetCode</b> Knight, max rating <b>1898</b>, 750+ problems solved</p>
+            <div class="bar"><i style="--to:58%"></i></div>
+            <p class="scale"><span>1200</span><span>2400</span></p>
+          </div>
+          <div class="meter">
+            <p><b>Codeforces</b> Specialist, max rating <b>1436</b>, rank 514 in Round 1086 (Div. 2)</p>
+            <div class="bar cf"><i style="--to:39.5%"></i><em style="left:0;width:20%">pupil</em><em style="left:20%;width:20%">specialist</em><em style="left:40%;width:30%">expert</em><em style="left:70%;width:30%">candidate master</em></div>
+            <p class="scale"><span>1000</span><span>2000</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="scene-intervue" hidden aria-labelledby="t-intervue">
+  <div class="ticket">
+    <div class="stub"><span>platform 5 · Apr to Jun 2026</span><button class="back" data-back type="button">back to the map</button></div>
+    <div class="grid">
+      <div class="copy">
+        <h2 id="t-intervue">InterVue</h2>
+        <p class="when">An AI mock-interview platform</p>
+        <p>You upload your resume, and an LLM interviews you about it. Questions adapt to how you answer: do well and it digs deeper, struggle and it steps back.</p>
+        <ul class="facts"><li><b>500+</b> users have run <b>200+</b> real interviews</li><li><b>98%</b> field-extraction accuracy across 200 resumes, parsed with pdf.js and scored against the target job description</li><li>A freemium model with paid tiers through Razorpay, plus JWT and Firebase auth</li></ul>
+        <p class="stack">React · Redux Toolkit · Node.js · Express · MongoDB · Firebase · Razorpay</p>
+        <p class="links"><a href="https://interviewwai.netlify.app" target="_blank" rel="noopener">Try it live</a> <a href="https://github.com/Drakaarys/Intervieww-AI" target="_blank" rel="noopener">Read the code</a></p>
+      </div>
+      <div class="stage">
+        <div class="demo" id="iv">
+          <div class="controls">
+            <div class="toggle" role="radiogroup" aria-label="Target role">
+              <button type="button" role="radio" aria-checked="true" data-role="fe">Frontend role</button>
+              <button type="button" role="radio" aria-checked="false" data-role="be">Backend role</button>
+            </div>
+            <button type="button" class="run" id="iv-run">Parse my resume</button>
+          </div>
+          <dl class="fields" id="iv-fields"></dl>
+          <div class="qa" id="iv-qa"></div>
+          <p class="note">A sample run on my own resume.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="scene-nova" hidden aria-labelledby="t-nova">
+  <div class="ticket">
+    <div class="stub"><span>platform 6 · Jun to Jul 2026</span><button class="back" data-back type="button">back to the map</button></div>
+    <div class="grid">
+      <div class="copy">
+        <h2 id="t-nova">Nova</h2>
+        <p class="when">An AI shopping agent</p>
+        <p>Tell it "breakfast for 2 under ₹300", or show it a photo of an empty fridge, and it hands back a cart that fits your budget.</p>
+        <p>When the cart runs over, it swaps the priciest items for cheaper ones from the same category until it fits.</p>
+        <ul class="facts"><li>Catalog queries <b>40%</b> faster with caching</li><li>Pages load <b>1.5 s</b> sooner with caching and lazy loading in React</li></ul>
+        <p class="stack">TypeScript · React · Express · AWS Bedrock · DynamoDB</p>
+        <p class="links"><a href="https://d2aqm8yvsfct8d.cloudfront.net" target="_blank" rel="noopener">Try it live</a> <a href="https://github.com/Drakaarys/Nova" target="_blank" rel="noopener">Read the code</a></p>
+      </div>
+      <div class="stage">
+        <div class="demo" id="nova">
+          <div class="controls">
+            <div class="toggle" role="radiogroup" aria-label="What you ask Nova">
+              <button type="button" role="radio" aria-checked="true" data-ask="bf">"breakfast for 2 under ₹300"</button>
+              <button type="button" role="radio" aria-checked="false" data-ask="fr">a photo of an empty fridge</button>
+            </div>
+            <button type="button" class="run" id="nova-run">Rebalance the cart</button>
+          </div>
+          <ul class="cart" id="nova-cart"></ul>
+          <div class="budget"><div class="bar"><i id="nova-fill"></i><b id="nova-line"></b></div><p class="status" id="nova-status" aria-live="polite"></p></div>
+          <p class="note">Sample items and prices.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="scene-paperplanes" hidden aria-labelledby="t-pp">
+  <div class="ticket">
+    <div class="stub"><span>platform 7 · Jul to Aug 2026</span><button class="back" data-back type="button">back to the map</button></div>
+    <div class="grid">
+      <div class="copy">
+        <h2 id="t-pp">PaperPlanes</h2>
+        <p class="when">An AI research companion, built by two people</p>
+        <p>It reads papers and tracks claims across them, so you can see which papers back a claim and which push against it. I built the React frontend and the AWS deployment.</p>
+        <ul class="facts"><li>Time to interactive <b>45%</b> lower, from modular components and lazy loading</li><li>Load-tested at <b>5,000</b> concurrent requests, with processing under <b>50 ms</b></li></ul>
+        <p class="stack">React · AWS (S3, Bedrock) · Docker · CockroachDB</p>
+        <p class="links"><a href="https://github.com/Drakaarys/paperplane" target="_blank" rel="noopener">Read the code</a></p>
+      </div>
+      <div class="stage">
+        <div class="demo" id="pp">
+          <p class="lead">Pick a claim to follow it across papers.</p>
+          <div class="claims" id="pp-claims" role="radiogroup" aria-label="Claims"></div>
+          <div class="papers" id="pp-papers"></div>
+          <p class="note">Illustrative papers and claims.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="scene-villow" hidden aria-labelledby="t-villow">
+  <div class="ticket">
+    <div class="stub"><span>platform 1 · Aug 2026 to now · remote</span><button class="back" data-back type="button">back to the map</button></div>
+    <div class="grid">
+      <div class="copy">
+        <h2 id="t-villow">villow AI</h2>
+        <p class="when">Software engineering intern</p>
+        <p>villow runs an agentic AI orchestration system that handles <b>10,000+ tasks a day</b>. I work on its web layer.</p>
+        <p>It held through a <b>300%</b> traffic surge at <b>99.99%</b> uptime, with zero dropped requests.</p>
+        <p>I added Redis caching to the orchestrator API, which cut p95 latency by <b>42%</b> and average task routing from <b>1.2 s</b> to <b>350 ms</b>.</p>
+        <p>I also rebuilt the sync between frontend and backend: the dashboard loads <b>55%</b> faster, and its Lighthouse score went from 68 to 94.</p>
+      </div>
+      <div class="stage">
+        <div class="demo" id="vl">
+          <div class="controls">
+            <div class="toggle" role="radiogroup" aria-label="Which version">
+              <button type="button" role="radio" aria-checked="true" data-mode="before">Before Redis</button>
+              <button type="button" role="radio" aria-checked="false" data-mode="after">With Redis</button>
+            </div>
+            <button type="button" class="run" id="vl-run">Route 8 tasks</button>
+          </div>
+          <ol class="lanes" id="vl-lanes"></ol>
+          <p class="status" id="vl-status" aria-live="polite">Eight tasks wait at the orchestrator. Press route.</p>
+          <div class="gauge-row">
+            <svg class="gauge" id="vl-gauge" viewBox="0 0 120 70" aria-hidden="true"><path d="M10 62 A50 50 0 0 1 110 62" class="g-bg"/><path d="M10 62 A50 50 0 0 1 110 62" class="g-fg" id="vl-arc" pathLength="100"/></svg>
+            <p><b id="vl-lh">68</b> Lighthouse score of the dashboard</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="scene-mercor" hidden aria-labelledby="t-mercor">
+  <div class="ticket">
+    <div class="stub"><span>platform 2 · freelance · remote</span><button class="back" data-back type="button">back to the map</button></div>
+    <div class="grid">
+      <div class="copy">
+        <h2 id="t-mercor">Mercor</h2>
+        <p class="when">AI training contractor</p>
+        <p>I rate and rank LLM answers on reasoning, coding and writing tasks against detailed rubrics: is it accurate, did it follow the instructions, is it safe, is the tone right.</p>
+        <p>I write original prompts and reference answers, and I review other annotators' work for consistency with the guidelines, flagging edge cases and unclear instructions.</p>
+        <p>Every rating comes with a written justification someone else could reproduce, so model teams get structured feedback they can act on.</p>
+      </div>
+      <div class="stage">
+        <div class="demo" id="mc">
+          <p class="prompt"><span>Prompt</span>Write a Python function that returns the second-largest distinct number in a list.</p>
+          <div class="answers">
+            <button type="button" class="answer" data-pick="A"><span>Response A</span><code>def second_largest(nums):
+    vals = sorted(set(nums))
+    return vals[-2] if len(vals) &gt;= 2 else None</code>Returns None when there is no second distinct value.</button>
+            <button type="button" class="answer" data-pick="B"><span>Response B</span><code>def second_largest(nums):
+    nums.sort()
+    return nums[-2]</code>This is the fastest and always correct.</button>
+          </div>
+          <div class="rubric" id="mc-rubric" aria-live="polite"><p class="lead">Which one is better? Pick one, then see the rubric.</p></div>
+          <p class="note">A made-up example in the style of the work. Real tasks stay confidential.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="scene-llm4s" hidden aria-labelledby="t-llm4s">
+  <div class="ticket wide">
+    <div class="stub"><span>platform 3 · open source · Dec 2026</span><button class="back" data-back type="button">back to the map</button></div>
+    <div class="grid">
+      <div class="copy">
+        <h2 id="t-llm4s">llm4s Junction</h2>
+        <p class="when"><b>49</b> pull requests merged into <a href="https://github.com/llm4s/llm4s" target="_blank" rel="noopener">llm4s</a>, an open-source Scala toolkit for LLM apps and agents</p>
+        <p>Each fix starts from a test that fails on main. Six of them are below, each with a small before and after you can run.</p>
+        <div class="platforms" role="tablist" aria-label="Featured pull requests" id="oss-tabs"></div>
+        <p class="links"><a href="https://github.com/llm4s/llm4s/pulls?q=is%3Apr+is%3Amerged+author%3ADrakaarys" target="_blank" rel="noopener">See all 49 merged, +43 more</a></p>
+      </div>
+      <div class="stage" id="oss-stage"></div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="scene-siding" hidden aria-labelledby="t-siding">
+  <div class="ticket">
+    <div class="stub"><span>the siding · in review</span><button class="back" data-back type="button">back to the map</button></div>
+    <div class="grid">
+      <div class="copy">
+        <h2 id="t-siding">Waiting at the signal</h2>
+        <p class="when"><b>15</b> pull requests in review</p>
+        <p>These wagons are coupled and waiting for the signal to turn green. Each wagon opens its open pull requests on GitHub.</p>
+      </div>
+      <div class="stage">
+        <ul class="wagons">
+          <li><a href="https://github.com/kubescape/kubescape/pulls?q=is%3Apr+is%3Aopen+author%3ADrakaarys" target="_blank" rel="noopener"><b>7</b><span>kubescape/kubescape</span><small>Kubernetes security scanner</small></a></li>
+                    <li><a href="https://github.com/google/adk-python/pulls?q=is%3Apr+is%3Aopen+author%3ADrakaarys" target="_blank" rel="noopener"><b>3</b><span>google/adk-python</span><small>Google's Agent Development Kit</small></a></li>
+          <li><a href="https://github.com/volcano-sh/volcano/pulls?q=is%3Apr+is%3Aopen+author%3ADrakaarys" target="_blank" rel="noopener"><b>3</b><span>volcano-sh/volcano</span><small>batch scheduling on Kubernetes</small></a></li>
+          <li><a href="https://github.com/llm4s/llm4s/pulls?q=is%3Apr+is%3Aopen+author%3ADrakaarys" target="_blank" rel="noopener"><b>2</b><span>llm4s/llm4s</span><small>more for the junction</small></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="scene-terminus" hidden aria-labelledby="t-terminus">
+  <div class="ticket">
+    <div class="stub"><span>terminus</span><button class="back" data-back type="button">back to the map</button></div>
+    <div class="grid">
+      <div class="copy">
+        <h2 id="t-terminus">End of the line. Say hi.</h2>
+        <p>If you're building something with LLMs in it, maintaining a library I could help with, or hiring an intern who reads the failing test first, write to me.</p>
+        <p class="big-mail"><a href="mailto:sharmanant06@gmail.com">sharmanant06@gmail.com</a> <button type="button" class="copy-btn" data-copy="sharmanant06@gmail.com">copy</button></p>
+        <p class="links"><a href="https://github.com/Drakaarys" target="_blank" rel="noopener">GitHub</a> <a href="https://www.linkedin.com/in/anant-sharma-70a961322/" target="_blank" rel="noopener">LinkedIn</a> <a href="https://leetcode.com/u/Drakaryz/" target="_blank" rel="noopener">LeetCode</a> <a href="https://codeforces.com/profile/Drakaryz" target="_blank" rel="noopener">Codeforces</a> <a class="resume-a" href="#" target="_blank" rel="noopener" hidden>Resume</a></p>
+      </div>
+      <div class="stage">
+        <figure class="photo"><img src="assets/me-wide.jpg" alt="Anant taking a mirror photo with a camera, a warm lamp on the wall behind" width="960" height="640" loading="lazy"><figcaption>me, usually behind a camera or a terminal</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<!-- ============ THE TIMETABLE (plain version, a line you ride down by scrolling) ============ -->
+<div class="timetable" id="timetable">
+  <svg class="tt-track" id="tt-track" aria-hidden="true"></svg>
+  <svg class="tt-train" id="tt-train" viewBox="-40 -52 80 60" width="80" height="60" aria-hidden="true"></svg>
+
+  <header class="tt-head">
+    <h2>The timetable</h2>
+    <p>Same line, the slow way. Scroll and the train comes with you.</p>
+  </header>
+
+  <section class="stop" aria-labelledby="tt-now">
+    <h3 class="sign" id="tt-now"><span>Now</span></h3>
+    <div class="note pinned">
+      <p class="stamp">Dec 2026</p>
+      <ul class="dots">
+        <li>Interning at villow AI, on the web layer of an agent orchestrator.</li>
+        <li>49 pull requests merged into llm4s, and 15 more in review at Kubescape, Google ADK, Volcano and llm4s.</li>
+        <li>Rating LLM answers as an AI training contractor at Mercor.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="stop" aria-labelledby="tt-work">
+    <h3 class="sign" id="tt-work"><span>Work</span></h3>
+    <div class="tix-list">
+      <article class="tix">
+        <div class="tix-stub"><b>Aug 2026</b><span>to now</span><i>remote</i></div>
+        <div class="tix-body">
+          <p class="stamp live">on board</p>
+          <h4><a href="#villow">villow AI</a></h4>
+          <p class="role">Software engineering intern</p>
+          <ul class="dots">
+            <li>Scaled the web layer of an agentic AI orchestration system (10,000+ tasks a day) through a 300% traffic surge at 99.99% uptime, with zero dropped requests.</li>
+            <li>Added Redis caching to the orchestrator API, cutting p95 latency by 42% and average task routing time from 1.2 s to 350 ms.</li>
+            <li>Rebuilt frontend-to-backend data sync, cutting dashboard load time by 55% and lifting its Lighthouse score from 68 to 94.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="tix">
+        <div class="tix-stub"><b>Freelance</b><span>contract</span><i>remote</i></div>
+        <div class="tix-body">
+          <h4><a href="#mercor">Mercor</a></h4>
+          <p class="role">AI training contractor</p>
+          <ul class="dots">
+            <li>Evaluated and ranked LLM responses on reasoning, coding and writing tasks against detailed rubrics, judging accuracy, instruction-following, safety and tone.</li>
+            <li>Wrote original prompts and reference answers, and reviewed peer annotations for consistency and guideline compliance, flagging edge cases and ambiguous instructions.</li>
+            <li>Wrote clear, reproducible justifications for every rating, giving model teams structured feedback to improve response quality.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" aria-labelledby="tt-oss">
+    <h3 class="sign" id="tt-oss"><span>Open source</span></h3>
+    <div class="note oss-head">
+      <p class="big"><b>49</b> merged into <a href="https://github.com/llm4s/llm4s" target="_blank" rel="noopener">llm4s</a><span>an open-source Scala toolkit for LLM apps and agents. <a href="#llm4s">Run the demos on the map.</a></span></p>
+    </div>
+    <ul class="luggage" id="tt-tags"></ul>
+    <p class="more"><a href="https://github.com/llm4s/llm4s/pulls?q=is%3Apr+is%3Amerged+author%3ADrakaarys" target="_blank" rel="noopener">+43 more merged</a></p>
+    <p class="sub-sign">waiting at the signal, in review</p>
+    <ul class="wagon-row">
+      <li><a href="https://github.com/kubescape/kubescape/pulls?q=is%3Apr+is%3Aopen+author%3ADrakaarys" target="_blank" rel="noopener"><b>7</b>kubescape</a></li>
+      <li><a href="https://github.com/google/adk-python/pulls?q=is%3Apr+is%3Aopen+author%3ADrakaarys" target="_blank" rel="noopener"><b>3</b>google/adk-python</a></li>
+      <li><a href="https://github.com/volcano-sh/volcano/pulls?q=is%3Apr+is%3Aopen+author%3ADrakaarys" target="_blank" rel="noopener"><b>3</b>volcano</a></li>
+      <li><a href="https://github.com/llm4s/llm4s/pulls?q=is%3Apr+is%3Aopen+author%3ADrakaarys" target="_blank" rel="noopener"><b>2</b>llm4s</a></li>
+    </ul>
+  </section>
+
+  <section class="stop" aria-labelledby="tt-wins">
+    <h3 class="sign" id="tt-wins"><span>Wins</span></h3>
+    <ul class="medals">
+      <li><span class="ribbon"></span><b>2nd</b><span>VolHack</span><small>international</small></li>
+      <li><span class="ribbon"></span><b>4th</b><span>AI Builders Hackathon</span><small>international</small></li>
+      <li><span class="ribbon"></span><b>6th</b><span>Smart India Hackathon 2024</span><small>national</small></li>
+      <li><span class="ribbon"></span><b>1898</b><span>LeetCode Knight</span><small>max rating, 750+ solved</small></li>
+      <li><span class="ribbon"></span><b>1436</b><span>Codeforces Specialist</span><small>max rating, rank 514 in Round 1086 (Div. 2)</small></li>
+    </ul>
+  </section>
+
+  <section class="stop" aria-labelledby="tt-built">
+    <h3 class="sign" id="tt-built"><span>Things I built</span></h3>
+    <div class="postcards">
+      <article class="postcard">
+        <a class="card-hit" href="#intervue" aria-label="Open InterVue on the map"></a>
+        <div class="pc-stamp"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 12 Q8 6 20 6 Q32 6 32 12 Q32 20 20 20 L15 20 L10 25 L11 19 Q8 17 8 12 Z"/><path d="M14 27 h12 M16 32 h8"/></svg></div>
+        <p class="postmark">Apr to Jun 2026</p>
+        <h4>InterVue</h4>
+        <p>An AI mock-interview platform. An LLM writes adaptive questions from your resume. 500+ users, 200+ real interviews, 98% field extraction across 200 resumes, paid tiers through Razorpay.</p>
+        <p class="links"><a href="https://interviewwai.netlify.app" target="_blank" rel="noopener">live</a> <a href="https://github.com/Drakaarys/Intervieww-AI" target="_blank" rel="noopener">code</a></p>
+      </article>
+      <article class="postcard">
+        <a class="card-hit" href="#nova" aria-label="Open Nova on the map"></a>
+        <div class="pc-stamp"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 10 L10 10 L14 26 L30 26 L33 14 L12 14"/><circle cx="16" cy="32" r="2.5"/><circle cx="28" cy="32" r="2.5"/></svg></div>
+        <p class="postmark">Jun to Jul 2026</p>
+        <h4>Nova</h4>
+        <p>An AI shopping agent that turns "breakfast for 2 under ₹300", or a photo of an empty fridge, into a budget-checked cart. Catalog queries 40% faster, pages 1.5 s quicker.</p>
+        <p class="links"><a href="https://d2aqm8yvsfct8d.cloudfront.net" target="_blank" rel="noopener">live</a> <a href="https://github.com/Drakaarys/Nova" target="_blank" rel="noopener">code</a></p>
+      </article>
+      <article class="postcard">
+        <a class="card-hit" href="#paperplanes" aria-label="Open PaperPlanes on the map"></a>
+        <div class="pc-stamp"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 20 L35 7 L26 33 L19 23 Z M19 23 L35 7"/></svg></div>
+        <p class="postmark">Jul to Aug 2026</p>
+        <h4>PaperPlanes</h4>
+        <p>An AI research companion that reads papers and tracks claims across them. I built the React frontend and AWS deployment: 45% faster time to interactive, 5,000 concurrent requests under 50 ms.</p>
+        <p class="links"><a href="https://github.com/Drakaarys/paperplane" target="_blank" rel="noopener">code</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" aria-labelledby="tt-skills">
+    <h3 class="sign" id="tt-skills"><span>In the luggage</span></h3>
+    <div class="suitcase">
+      <div class="handle" aria-hidden="true"></div>
+      <div class="case">
+        <h4>AI training and evaluation</h4>
+        <ul class="stickers"><li>LLM response evaluation</li><li>preference ranking (RLHF-style)</li><li>rubric-based review</li><li>prompt and reference-answer writing</li><li>data annotation</li><li>red-teaming</li><li>fact-checking</li><li>QA</li><li>guideline adherence</li></ul>
+        <h4>Domains</h4>
+        <ul class="stickers"><li>coding and algorithms</li><li>software engineering</li><li>reasoning and problem solving</li><li>technical writing</li></ul>
+        <h4>Languages and tools</h4>
+        <ul class="stickers"><li>Python</li><li>C++</li><li>Java</li><li>JavaScript</li><li>TypeScript</li><li>Scala</li><li>SQL</li><li>React.js</li><li>Node.js</li><li>FastAPI</li><li>MongoDB</li><li>Git</li><li>Linux</li><li>Docker</li><li>AWS</li><li>LLM APIs (OpenRouter)</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="stop" aria-labelledby="tt-school">
+    <h3 class="sign" id="tt-school"><span>The engine shed</span></h3>
+    <div class="school">
+      <article class="idcard">
+        <p class="id-top">student pass</p>
+        <div class="id-row">
+          <img src="assets/me.jpg" alt="" width="86" height="86" loading="lazy">
+          <div>
+            <h4><a href="#shed">ABV-IIITM Gwalior</a></h4>
+            <p>B.Tech, Computer Science and Engineering</p>
+            <p class="id-meta"><span>Aug 2024 to May 2028</span><span>CGPA 8.21/10</span></p>
+          </div>
+        </div>
+        <p class="id-course">Data Structures and Algorithms · Object-Oriented Design · Software Development Lifecycle (SDLC) · Database Systems · Operating Systems · Computer Networks</p>
+      </article>
+      <ul class="badges">
+        <li class="note"><p class="b-top">I helped run</p><h4>Infotsav '24</h4><p>Event management: scheduling and logistics for a 1000+ attendee annual fest.</p></li>
+        <li class="note"><p class="b-top">I helped run</p><h4>IEEE Student Branch</h4><p>Technical events at ABV-IIITM, including Hacksagon, a 1000+ participant hackathon.</p></li>
+        <li class="note"><p class="b-top">I taught at</p><h4>SGM Social Initiative</h4><p>Math, English and life skills for underprivileged kids, every week from 2024 to 2025.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="stop stop-end" aria-labelledby="tt-hi">
+    <h3 class="sign" id="tt-hi"><span>Say hi</span></h3>
+    <div class="envelope">
+      <div class="env-stamp" aria-hidden="true"><svg viewBox="0 0 40 30"><rect x="6" y="8" width="28" height="13" rx="2"/><circle cx="12" cy="24" r="3"/><circle cx="28" cy="24" r="3"/><rect x="10" y="11" width="6" height="5"/><rect x="20" y="11" width="6" height="5"/></svg></div>
+      <p class="env-to">to: Anant</p>
+      <p>The line ends at my post box. If you're building something with LLMs in it, maintaining a library I could help with, or hiring an intern who reads the failing test first, write to me.</p>
+      <p class="big-mail"><a href="mailto:sharmanant06@gmail.com">sharmanant06@gmail.com</a> <button type="button" class="copy-btn" data-copy="sharmanant06@gmail.com">copy</button></p>
+      <p class="links"><a href="https://github.com/Drakaarys" target="_blank" rel="noopener">GitHub</a> <a href="https://www.linkedin.com/in/anant-sharma-70a961322/" target="_blank" rel="noopener">LinkedIn</a> <a href="https://leetcode.com/u/Drakaryz/" target="_blank" rel="noopener">LeetCode</a> <a href="https://codeforces.com/profile/Drakaryz" target="_blank" rel="noopener">Codeforces</a> <a class="resume-a" href="#" target="_blank" rel="noopener" hidden>Resume</a></p>
+    </div>
+  </section>
+  <footer class="foot">Drawn by hand, mostly after midnight.</footer>
+</div>
+
+<script src="vendor/rough.js"></script>
+<script src="data.js"></script>
+<script src="map.js"></script>
+<script src="scenes.js"></script>
+<script src="tt.js"></script>
+</body>
+</html>
