@@ -491,6 +491,29 @@ body.touring .hint, body.riding .hint { opacity: 0; }
 .luggage.adk a:hover { background: #e0ebf8; }
 .luggage.adk .t-num { color: #2f5e8e; }
 
+
+.ticket p.note { position: static; background: none; border: 0; box-shadow: none; padding: 0; max-width: none; border-radius: 0; }
+/* Google ADK: highlighted */
+.halo { fill: rgba(255, 201, 94, .1); stroke: rgba(255, 201, 94, .55); stroke-width: 1.5; stroke-dasharray: 5 7; animation: halo 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes halo { 50% { transform: scale(1.08); opacity: .55; } }
+.flag { animation: flag 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: 0 50%; }
+@keyframes flag { 50% { transform: skewY(-6deg) scaleX(.92); } }
+.note-pass { animation: pass 3s ease-in-out infinite; }
+@keyframes pass { 0%, 100% { transform: translateX(-18px); } 50% { transform: translateX(18px); } }
+.small-n { font-size: 15px !important; }
+.namefield { display: grid; gap: 6px; font: 400 18px var(--hand); }
+.namefield input { font: 500 16px ui-monospace, SFMono-Regular, Menlo, monospace; padding: 10px 12px; min-height: 44px; border: 1.5px solid var(--ink); border-radius: 10px; background: #fffaf0; color: var(--ink); }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.presets button { border: 1.5px dashed var(--ink); background: none; border-radius: 999px; padding: 6px 12px; min-height: 40px; cursor: pointer; font: 500 14px ui-monospace, SFMono-Regular, Menlo, monospace; }
+.presets button:hover { background: var(--paper-2); }
+.feature { position: relative; max-width: 900px; margin: 0 0 30px; padding: 26px 28px 22px; background: #fff7dd; color: var(--ink); border: 2.5px solid #161a17; border-radius: 10px 16px 10px 16px; box-shadow: 6px 7px 0 var(--deep), 0 0 0 6px rgba(255, 201, 94, .35), 0 0 60px rgba(255, 201, 94, .25); --r: -.4deg; }
+.feature .f-kicker { margin: 0 0 4px; font: 700 16px var(--hand); color: #2f5e8e; }
+.feature h4 { margin: 0 0 10px; font: 400 clamp(28px, 3.4vw, 38px)/1.08 var(--serif); }
+.feature h4 a { text-decoration: none; background: linear-gradient(var(--lamp), var(--lamp)) 0 92% / 100% 8px no-repeat; }
+.feature > p:not(.stamp):not(.f-kicker):not(.links) { margin: 0 0 12px; max-width: 46em; }
+.feature .links { margin: 0; font-size: 15.5px; }
+.feature .links a { font-weight: 600; text-decoration-color: var(--lamp); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

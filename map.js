@@ -207,6 +207,22 @@ const kinds = {
     g.appendChild(rc.path('M34 -40 L50 -46 L66 -40 Q66 -16 50 -8 Q34 -16 34 -40 Z', ink({ fill: '#2f6f55', fillStyle: 'solid', strokeWidth: 1.2 })));
     el('path', { d: 'M43 -28 l5 5 l9 -11', stroke: CHALK, 'stroke-width': 2.2, fill: 'none', 'stroke-linecap': 'round' }, g);
   },
+  adk(g) { // Google ADK: an agents' office, flag up because the fix landed
+    el('circle', { cx: 0, cy: -48, r: 74, class: 'halo' }, g);
+    g.appendChild(rc.rectangle(-52, -62, 104, 62, ink({ fill: '#1d4142', fillStyle: 'solid' })));
+    g.appendChild(rc.rectangle(-58, -72, 116, 12, ink({ fill: '#2a4f4d', fillStyle: 'solid' })));
+    [['#7fb0f0', -36], [SIGNAL, -14], [LAMP, 8], ['#7fd1a6', 30]].forEach(([c, x]) => el('rect', { x, y: -50, width: 14, height: 14, fill: c, class: 'win' }, g));
+    g.appendChild(rc.rectangle(-9, -24, 18, 24, ink({ strokeWidth: 1 })));
+    // two little agents passing a note
+    el('circle', { cx: -34, cy: -18, r: 5, fill: CHALK }, g); el('rect', { x: -39, y: -13, width: 10, height: 11, rx: 3, fill: CHALK }, g);
+    el('circle', { cx: 34, cy: -18, r: 5, fill: CHALK }, g); el('rect', { x: 29, y: -13, width: 10, height: 11, rx: 3, fill: CHALK }, g);
+    el('rect', { x: -6, y: -34, width: 10, height: 7, fill: LAMP, class: 'note-pass' }, g);
+    // the flag on the roof
+    g.appendChild(rc.line(40, -72, 40, -116, ink({ strokeWidth: 1.4 })));
+    const f = el('g', { class: 'flag' }, g);
+    f.appendChild(rc.path('M40 -116 L74 -108 L40 -98 Z', ink({ fill: LAMP, fillStyle: 'solid', strokeWidth: 1.2 })));
+    label(g, -16, -84, 'merged', 'sign-n small-n');
+  },
   fort(g) { // unused: a station house with a clock
     g.appendChild(rc.rectangle(-56, -58, 112, 58, ink({ fill: '#1d4142', fillStyle: 'solid' })));
     g.appendChild(rc.polygon([[-64, -58], [0, -92], [64, -58]], ink({ fill: '#5a3a31', fillStyle: 'hachure', hachureGap: 4 })));
@@ -528,7 +544,7 @@ async function tour() {
       stationEls[st.id].classList.add('here');
       say(st.tour);
       await wait(st.id === 'kubescape' ? 2800 : 2400, tok);
-      if (st.id === 'kubescape') { sidingG.classList.add('here'); say('One more already landed in Google ADK. On the siding, 18 wait for review: Kubescape, llm4s, Google ADK, Volcano, Google Cloud and Vercel AI.'); await wait(2600, tok); }
+      if (st.id === 'kubescape') { sidingG.classList.add('here'); say('On the siding, 18 more wait for review: Kubescape, llm4s, Google ADK, Volcano, Google Cloud and Vercel AI.'); await wait(2600, tok); }
     }
     say("That's the line. Pick any station to open its ticket.");
     await wait(2600, tok);

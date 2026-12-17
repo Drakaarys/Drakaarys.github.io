@@ -34,12 +34,12 @@
       </button>
       <h1>Hi, I'm Anant.</h1>
     </div>
-    <p>I study CS at IIITM Gwalior, build AI products, and fix bugs in open-source agent libraries, mostly late at night. This is the night train through all of it.</p>
+    <p>I study CS at IIITM Gwalior, build AI products, and fix bugs in open-source agent libraries like Google's ADK, mostly late at night. This is the night train through all of it.</p>
   </header>
 
   <div class="mapwrap" id="mapwrap">
     <svg id="map" viewBox="0 0 1600 1000" role="group" aria-labelledby="map-title">
-      <title id="map-title">A hand-drawn railway at night. Stations: the Engine Shed, villow AI, Mercor, llm4s Junction with a siding of pull requests in review, Kubescape, Trophy Halt, InterVue, Nova, PaperPlanes, and the terminus.</title>
+      <title id="map-title">A hand-drawn railway at night. Stations: the Engine Shed, Mercor, villow AI, llm4s Junction with a siding of pull requests in review, Kubescape, Google ADK, Trophy Halt, InterVue, Nova, PaperPlanes, and the terminus.</title>
       <defs>
         <radialGradient id="glow"><stop offset="0" stop-color="#ffc95e" stop-opacity=".55"/><stop offset=".45" stop-color="#ffc95e" stop-opacity=".14"/><stop offset="1" stop-color="#ffc95e" stop-opacity="0"/></radialGradient>
         <radialGradient id="moonglow"><stop offset="0" stop-color="#efe7d6" stop-opacity=".22"/><stop offset="1" stop-color="#efe7d6" stop-opacity="0"/></radialGradient>
@@ -103,7 +103,7 @@
 
 <section class="scene" id="scene-trophy" hidden aria-labelledby="t-trophy">
   <div class="ticket">
-    <div class="stub"><span>platform 5</span><button class="back" data-back type="button">back to the map</button></div>
+    <div class="stub"><span>platform 6</span><button class="back" data-back type="button">back to the map</button></div>
     <div class="grid">
       <div class="copy">
         <h2 id="t-trophy">Trophy Halt</h2>
@@ -137,7 +137,7 @@
 
 <section class="scene" id="scene-intervue" hidden aria-labelledby="t-intervue">
   <div class="ticket">
-    <div class="stub"><span>platform 6 · Apr to Jun 2026</span><button class="back" data-back type="button">back to the map</button></div>
+    <div class="stub"><span>platform 7 · Apr to Jun 2026</span><button class="back" data-back type="button">back to the map</button></div>
     <div class="grid">
       <div class="copy">
         <h2 id="t-intervue">InterVue</h2>
@@ -167,7 +167,7 @@
 
 <section class="scene" id="scene-nova" hidden aria-labelledby="t-nova">
   <div class="ticket">
-    <div class="stub"><span>platform 7 · Jun to Jul 2026</span><button class="back" data-back type="button">back to the map</button></div>
+    <div class="stub"><span>platform 8 · Jun to Jul 2026</span><button class="back" data-back type="button">back to the map</button></div>
     <div class="grid">
       <div class="copy">
         <h2 id="t-nova">Nova</h2>
@@ -198,7 +198,7 @@
 
 <section class="scene" id="scene-paperplanes" hidden aria-labelledby="t-pp">
   <div class="ticket">
-    <div class="stub"><span>platform 8 · Jul to Aug 2026</span><button class="back" data-back type="button">back to the map</button></div>
+    <div class="stub"><span>platform 9 · Jul to Aug 2026</span><button class="back" data-back type="button">back to the map</button></div>
     <div class="grid">
       <div class="copy">
         <h2 id="t-pp">PaperPlanes</h2>
@@ -222,7 +222,7 @@
 
 <section class="scene" id="scene-villow" hidden aria-labelledby="t-villow">
   <div class="ticket">
-    <div class="stub"><span>platform 1 · Aug 2026 to now · remote</span><button class="back" data-back type="button">back to the map</button></div>
+    <div class="stub"><span>platform 2 · Aug 2026 to now · remote</span><button class="back" data-back type="button">back to the map</button></div>
     <div class="grid">
       <div class="copy">
         <h2 id="t-villow">villow AI</h2>
@@ -255,7 +255,7 @@
 
 <section class="scene" id="scene-mercor" hidden aria-labelledby="t-mercor">
   <div class="ticket">
-    <div class="stub"><span>platform 2 · freelance · remote</span><button class="back" data-back type="button">back to the map</button></div>
+    <div class="stub"><span>platform 1 · freelance · remote</span><button class="back" data-back type="button">back to the map</button></div>
     <div class="grid">
       <div class="copy">
         <h2 id="t-mercor">Mercor</h2>
@@ -317,6 +317,40 @@
   </div>
 </section>
 
+<section class="scene" id="scene-adk" hidden aria-labelledby="t-adk">
+  <div class="ticket">
+    <div class="stub"><span>platform 5 · open source · landed Dec 16, 2026</span><button class="back" data-back type="button">back to the map</button></div>
+    <div class="grid">
+      <div class="copy">
+        <h2 id="t-adk">Google ADK</h2>
+        <p class="when">My fix is on main in <a href="https://github.com/google/adk-python" target="_blank" rel="noopener">google/adk-python</a>, Google's open-source Agent Development Kit</p>
+        <p>ADK can save an agent's artifacts as files on disk. On Windows, an app name, user id, session id or file name with a character like <code>:</code> or <code>|</code> got all the way to <code>mkdir</code> and failed there with a bare <code>OSError</code>. The API server reported that as an internal error.</p>
+        <p>Now the service checks first and raises an <code>InputValidationError</code> that names the bad character. Other systems allow those characters, so nothing changes there. The fix came with 98 lines of tests.</p>
+        <p>Google merges ADK through its own import bot, so it landed on main as <a href="https://github.com/google/adk-python/commit/038cbc2" target="_blank" rel="noopener">commit 038cbc2</a>. Three more of mine are in review there.</p>
+        <p class="links"><a href="https://github.com/google/adk-python/pull/8696" target="_blank" rel="noopener">Read the pull request</a> <a href="https://github.com/google/adk-python/commit/038cbc2" target="_blank" rel="noopener">and the commit on main</a></p>
+      </div>
+      <div class="stage">
+        <div class="demo" id="adkd">
+          <div class="controls">
+            <div class="toggle" role="radiogroup" aria-label="Which version">
+              <button type="button" role="radio" aria-checked="true" data-mode="before">Before the fix</button>
+              <button type="button" role="radio" aria-checked="false" data-mode="after">After the fix</button>
+            </div>
+          </div>
+          <label class="namefield">Save an artifact on Windows as
+            <input type="text" id="adk-name" value="notes:v2.txt" spellcheck="false" autocomplete="off">
+          </label>
+          <div class="presets" id="adk-presets">
+            <button type="button">notes:v2.txt</button><button type="button">chart|final.png</button><button type="button">what?.md</button><button type="button">reports/2026/plan.txt</button>
+          </div>
+          <pre class="term" id="adk-out" aria-live="polite"></pre>
+          <p class="note">The check uses the same characters as the fix: &lt; &gt; : " | ? * and control characters. Slashes are fine, since names can be nested.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="scene" id="scene-siding" hidden aria-labelledby="t-siding">
   <div class="ticket">
     <div class="stub"><span>the siding · in review</span><button class="back" data-back type="button">back to the map</button></div>
@@ -368,9 +402,9 @@
     <div class="note pinned">
       <p class="stamp">Dec 2026</p>
       <ul class="dots">
+        <li>Rating LLM answers as an AI training contractor at Mercor.</li>
         <li>Interning at villow AI, on the web layer of an agent orchestrator.</li>
         <li>59 pull requests merged: 52 into llm4s, 6 into Kubescape and 1 into Google ADK. 18 more in review at Kubescape, llm4s, Google ADK, Volcano, Google Cloud Python and Vercel AI.</li>
-        <li>Rating LLM answers as an AI training contractor at Mercor.</li>
       </ul>
     </div>
   </section>
@@ -378,6 +412,18 @@
   <section class="stop" aria-labelledby="tt-work">
     <h3 class="sign" id="tt-work"><span>Work</span></h3>
     <div class="tix-list">
+      <article class="tix">
+        <div class="tix-stub"><b>Freelance</b><span>contract</span><i>remote</i></div>
+        <div class="tix-body">
+          <h4><a href="#mercor">Mercor</a></h4>
+          <p class="role">AI training contractor</p>
+          <ul class="dots">
+            <li>Evaluated and ranked LLM responses on reasoning, coding and writing tasks against detailed rubrics, judging accuracy, instruction-following, safety and tone.</li>
+            <li>Wrote original prompts and reference answers, and reviewed peer annotations for consistency and guideline compliance, flagging edge cases and ambiguous instructions.</li>
+            <li>Wrote clear, reproducible justifications for every rating, giving model teams structured feedback to improve response quality.</li>
+          </ul>
+        </div>
+      </article>
       <article class="tix">
         <div class="tix-stub"><b>Aug 2026</b><span>to now</span><i>remote</i></div>
         <div class="tix-body">
@@ -391,18 +437,6 @@
           </ul>
         </div>
       </article>
-      <article class="tix">
-        <div class="tix-stub"><b>Freelance</b><span>contract</span><i>remote</i></div>
-        <div class="tix-body">
-          <h4><a href="#mercor">Mercor</a></h4>
-          <p class="role">AI training contractor</p>
-          <ul class="dots">
-            <li>Evaluated and ranked LLM responses on reasoning, coding and writing tasks against detailed rubrics, judging accuracy, instruction-following, safety and tone.</li>
-            <li>Wrote original prompts and reference answers, and reviewed peer annotations for consistency and guideline compliance, flagging edge cases and ambiguous instructions.</li>
-            <li>Wrote clear, reproducible justifications for every rating, giving model teams structured feedback to improve response quality.</li>
-          </ul>
-        </div>
-      </article>
     </div>
   </section>
 
@@ -411,13 +445,18 @@
     <div class="note oss-head">
       <p class="big"><b>59</b> merged<span>52 into <a href="https://github.com/llm4s/llm4s" target="_blank" rel="noopener">llm4s</a>, an open-source Scala toolkit for LLM apps and agents, 6 into <a href="https://github.com/kubescape/kubescape" target="_blank" rel="noopener">Kubescape</a>, a CNCF security scanner for Kubernetes, and 1 into <a href="https://github.com/google/adk-python" target="_blank" rel="noopener">Google ADK</a>, Google's Agent Development Kit. <a href="#llm4s">Run the demos on the map.</a></span></p>
     </div>
+    <article class="feature">
+      <p class="stamp live">landed on main</p>
+      <p class="f-kicker">Highlight · Google ADK</p>
+      <h4><a href="#adk">My fix is in Google's Agent Development Kit</a></h4>
+      <p>On Windows, saving an artifact whose name has a character like <code>:</code> or <code>|</code> crashed deep in <code>mkdir</code> and came back as a 500. ADK now rejects it up front with an error that names the character.</p>
+      <p class="links"><a href="https://github.com/google/adk-python/pull/8696" target="_blank" rel="noopener">google/adk-python#8696</a> <a href="https://github.com/google/adk-python/commit/038cbc2" target="_blank" rel="noopener">commit on main</a> <a href="#adk">try it on the map</a></p>
+    </article>
     <p class="sub-sign llm">llm4s, six favourites</p>
     <ul class="luggage" id="tt-tags"></ul>
     <p class="more"><a href="https://github.com/llm4s/llm4s/pulls?q=is%3Apr+is%3Amerged+author%3ADrakaarys" target="_blank" rel="noopener">+46 more merged in llm4s</a></p>
     <p class="sub-sign kube">Kubescape, all six merged Dec 16</p>
     <ul class="luggage kube" id="tt-kube"></ul>
-    <p class="sub-sign kube">Google ADK, landed on main Dec 16</p>
-    <ul class="luggage kube adk"><li><a href="https://github.com/google/adk-python/pull/8696" target="_blank" rel="noopener"><span class="t-num">#8696</span><span class="t-line">FileArtifactService rejects artifact names that Windows cannot store</span><small>google/adk-python</small></a></li></ul>
     <p class="sub-sign">waiting at the signal, in review</p>
     <ul class="wagon-row" id="tt-wagons"></ul>
   </section>

@@ -376,5 +376,29 @@ const ossInit = once(() => {
 S.llm4s = () => ossInit();
 S.siding = () => {};
 S.kubescape = () => {};
+// ---------- Google ADK: the Windows name check from #8696 ----------
+const WIN_BAD = new Set('<>:"|?*'.split('').concat(Array.from({ length: 31 }, (_, i) => String.fromCharCode(i + 1))));
+// Python's repr: single quotes, or double quotes when the text has a ' and no "
+const pyRepr = v => { v = v.replace(/\\/g, '\\\\'); return v.includes("'") && !v.includes('"') ? `"${v}"` : "'" + v.replace(/'/g, "\\'") + "'"; };
+let adkMode = 'before';
+function adkRun() {
+  const name = $('#adk-name').value;
+  const bad = [...new Set([...name].filter(c => WIN_BAD.has(c)))].sort();
+  const call = `artifact_service.save_artifact(..., filename=${esc(pyRepr(name))})`;
+  let out;
+  if (!name) out = `<span class="dim">type a file name</span>`;
+  else if (!bad.length) out = `${call}\n<span class="good">saved: no character Windows refuses. Same before and after.</span>`;
+  else if (adkMode === 'before') out = `${call}\n  mkdir(...)\n<span class="bad">OSError: [WinError 123] The filename, directory name, or volume label syntax is incorrect</span>\n<span class="warn">API server: 500 Internal Server Error</span>\n<span class="dim">nothing tells you it was the ${esc(bad.join(''))}</span>`;
+  else out = `${call}\n<span class="good">InputValidationError: filename ${esc(pyRepr(name))} cannot be stored by FileArtifactService on Windows: it contains ${esc(pyRepr(bad.join('')))}, which Windows does not allow in file names.</span>\n<span class="dim">raised before anything touches the disk</span>`;
+  $('#adk-out').innerHTML = out;
+}
+const adkInit = once(() => {
+  toggle($('#adkd'), 'mode', m => { adkMode = m; adkRun(); });
+  $('#adk-name').addEventListener('input', adkRun);
+  $$('#adk-presets button').forEach(b => b.addEventListener('click', () => { $('#adk-name').value = b.textContent; adkRun(); }));
+  adkRun();
+});
+S.adk = () => adkInit();
+
 S.terminus = () => {};
 }

@@ -5,14 +5,15 @@ window.RESUME_URL = '';
 // The stations, in the order the train meets them. x,y is roughly where each sits on the track.
 window.STATIONS = [
   { id: 'shed',        name: 'Engine Shed',    x: 95,   y: 325, side: 'up', kind: 'shed',     tour: "The Engine Shed, where this engine was built: B.Tech CSE at IIITM, class of 2028." },
-  { id: 'villow',      name: 'villow AI',      x: 380,  y: 318, side: 'up', kind: 'tower',    tour: "villow AI, where I intern now. Redis took task routing from 1.2 s to 350 ms." },
-  { id: 'mercor',      name: 'Mercor',         x: 680,  y: 292, side: 'up', kind: 'desk',     tour: "Mercor. I grade LLM answers against rubrics, and write down why." },
+  { id: 'mercor',      name: 'Mercor',         x: 380,  y: 318, side: 'up', kind: 'desk',     tour: "Mercor. I grade LLM answers against rubrics, and write down why." },
+  { id: 'villow',      name: 'villow AI',      x: 680,  y: 292, side: 'up', kind: 'tower',    tour: "villow AI, where I intern now. Redis took task routing from 1.2 s to 350 ms." },
   { id: 'llm4s',       name: 'llm4s Junction', x: 990,  y: 318, side: 'up', kind: 'junction', tour: "llm4s Junction. 52 pull requests merged into an open-source Scala toolkit for agents." },
   { id: 'kubescape',   name: 'Kubescape',      x: 1240, y: 294, side: 'up', kind: 'scanner',  tour: "Kubescape, the Kubernetes security scanner. 6 pull requests merged today: secrets masked, CVEs found under any name." },
-  { id: 'trophy',      name: 'Trophy Halt',    x: 1260, y: 686, side: 'up', kind: 'trophy',   tour: "Trophy Halt: 2nd at VolHack, 4th at AI Builders, 6th at Smart India. LeetCode Knight, Codeforces Specialist." },
-  { id: 'intervue',    name: 'InterVue',       x: 1000, y: 698, side: 'up', kind: 'booth',    tour: "InterVue. An AI that interviews you about your own resume. 500+ users so far." },
-  { id: 'nova',        name: 'Nova',           x: 740,  y: 680, side: 'up', kind: 'stall',    tour: "Nova. Ask for breakfast for 2 under ₹300 and it fits the cart to your budget." },
-  { id: 'paperplanes', name: 'PaperPlanes',    x: 470,  y: 684, side: 'up', kind: 'planes',   tour: "PaperPlanes. A research companion that follows claims across papers." },
+  { id: 'adk',         name: 'Google ADK',     x: 1290, y: 682, side: 'up', kind: 'adk',      tour: "Google ADK. My fix landed on main: a file name Windows can't store now gets a clear error, not a crash and a 500." },
+  { id: 'trophy',      name: 'Trophy Halt',    x: 1075, y: 694, side: 'up', kind: 'trophy',   tour: "Trophy Halt: 2nd at VolHack, 4th at AI Builders, 6th at Smart India. LeetCode Knight, Codeforces Specialist." },
+  { id: 'intervue',    name: 'InterVue',       x: 860,  y: 684, side: 'up', kind: 'booth',    tour: "InterVue. An AI that interviews you about your own resume. 500+ users so far." },
+  { id: 'nova',        name: 'Nova',           x: 650,  y: 698, side: 'up', kind: 'stall',    tour: "Nova. Ask for breakfast for 2 under ₹300 and it fits the cart to your budget." },
+  { id: 'paperplanes', name: 'PaperPlanes',    x: 430,  y: 684, side: 'up', kind: 'planes',   tour: "PaperPlanes. A research companion that follows claims across papers." },
   { id: 'terminus',    name: 'Say hi',         x: 160,  y: 696, side: 'up', kind: 'postbox',  tour: "End of the line. sharmanant06@gmail.com" },
 ];
 
