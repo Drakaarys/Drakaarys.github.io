@@ -291,7 +291,7 @@ const kinds = {
     g.appendChild(rc.polygon([[-78, -66], [-40, -94], [40, -94], [78, -66]], ink({ fill: '#2a4f4d', fillStyle: 'hachure', hachureGap: 4 })));
     for (let i = 0; i < 5; i++) { g.appendChild(rc.arc(-48 + i * 24, -40, 14, 18, Math.PI, Math.PI * 2, false, ink({ strokeWidth: 1 }))); el('rect', { x: -54 + i * 24, y: -40, width: 12, height: 14, fill: LAMP, class: 'win' }, g); }
     g.appendChild(rc.rectangle(-10, -22, 20, 22, ink({ strokeWidth: 1 })));
-    label(g, 0, -72, '49', 'sign-n');
+    label(g, 0, -72, '52', 'sign-n');
     // water tower
     g.appendChild(rc.rectangle(-132, -96, 40, 30, ink({ fill: '#2a4f4d', fillStyle: 'hachure', hachureGap: 4 })));
     g.appendChild(rc.line(-128, -66, -132, 0, ink({ strokeWidth: 1.2 }))); g.appendChild(rc.line(-96, -66, -92, 0, ink({ strokeWidth: 1.2 })));
@@ -528,7 +528,7 @@ async function tour() {
       stationEls[st.id].classList.add('here');
       say(st.tour);
       await wait(st.id === 'kubescape' ? 2800 : 2400, tok);
-      if (st.id === 'kubescape') { sidingG.classList.add('here'); say('And on the siding, 16 more wait for review, at Kubescape, llm4s, Google ADK, Volcano, Google Cloud and Vercel AI.'); await wait(2600, tok); }
+      if (st.id === 'kubescape') { sidingG.classList.add('here'); say('One more already landed in Google ADK. On the siding, 18 wait for review: Kubescape, llm4s, Google ADK, Volcano, Google Cloud and Vercel AI.'); await wait(2600, tok); }
     }
     say("That's the line. Pick any station to open its ticket.");
     await wait(2600, tok);

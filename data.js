@@ -7,7 +7,7 @@ window.STATIONS = [
   { id: 'shed',        name: 'Engine Shed',    x: 95,   y: 325, side: 'up', kind: 'shed',     tour: "The Engine Shed, where this engine was built: B.Tech CSE at IIITM, class of 2028." },
   { id: 'villow',      name: 'villow AI',      x: 380,  y: 318, side: 'up', kind: 'tower',    tour: "villow AI, where I intern now. Redis took task routing from 1.2 s to 350 ms." },
   { id: 'mercor',      name: 'Mercor',         x: 680,  y: 292, side: 'up', kind: 'desk',     tour: "Mercor. I grade LLM answers against rubrics, and write down why." },
-  { id: 'llm4s',       name: 'llm4s Junction', x: 990,  y: 318, side: 'up', kind: 'junction', tour: "llm4s Junction. 49 pull requests merged into an open-source Scala toolkit for agents." },
+  { id: 'llm4s',       name: 'llm4s Junction', x: 990,  y: 318, side: 'up', kind: 'junction', tour: "llm4s Junction. 52 pull requests merged into an open-source Scala toolkit for agents." },
   { id: 'kubescape',   name: 'Kubescape',      x: 1240, y: 294, side: 'up', kind: 'scanner',  tour: "Kubescape, the Kubernetes security scanner. 6 pull requests merged today: secrets masked, CVEs found under any name." },
   { id: 'trophy',      name: 'Trophy Halt',    x: 1260, y: 686, side: 'up', kind: 'trophy',   tour: "Trophy Halt: 2nd at VolHack, 4th at AI Builders, 6th at Smart India. LeetCode Knight, Codeforces Specialist." },
   { id: 'intervue',    name: 'InterVue',       x: 1000, y: 698, side: 'up', kind: 'booth',    tour: "InterVue. An AI that interviews you about your own resume. 500+ users so far." },
@@ -31,8 +31,8 @@ window.KUBE = [
 
 // Open pull requests, one wagon each on the siding.
 window.REVIEW = [
-  { repo: 'kubescape/kubescape', short: 'kubescape', n: 1, what: 'Kubernetes security scanner' },
-  { repo: 'llm4s/llm4s', short: 'llm4s', n: 3, what: 'more for the junction' },
+  { repo: 'kubescape/kubescape', short: 'kubescape', n: 2, what: 'Kubernetes security scanner' },
+  { repo: 'llm4s/llm4s', short: 'llm4s', n: 4, what: 'more for the junction' },
   { repo: 'google/adk-python', short: 'adk', n: 3, what: "Google's Agent Development Kit" },
   { repo: 'volcano-sh/volcano', short: 'volcano', n: 3, what: 'batch scheduling on Kubernetes' },
   { repo: 'googleapis/google-cloud-python', short: 'gcloud-py', n: 3, what: "Google Cloud's Python client libraries" },

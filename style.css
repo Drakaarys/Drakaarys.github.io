@@ -487,6 +487,9 @@ body.touring .hint, body.riding .hint { opacity: 0; }
 .luggage.kube a { background: #cfe3d4; }
 .luggage.kube a:hover { background: #dbece0; }
 .luggage.kube .t-num { color: #2f6f55; }
+.luggage.adk a { background: #d3e2f4; }
+.luggage.adk a:hover { background: #e0ebf8; }
+.luggage.adk .t-num { color: #2f5e8e; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
