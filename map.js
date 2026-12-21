@@ -202,7 +202,7 @@ const kinds = {
     g.appendChild(rc.polygon([[-30, -96], [0, -114], [30, -96]], ink({ fill: '#2a4f4d', fillStyle: 'hachure', hachureGap: 4 })));
     el('rect', { x: -16, y: -90, width: 32, height: 14, fill: LAMP, class: 'win' }, g);
     el('circle', { cx: 0, cy: -92, r: 4, fill: '#ffe3a1' }, g);
-    label(g, 0, -60, '6', 'sign-n');
+    label(g, 0, -60, '13', 'sign-n');
     // a small shield on the side: it's a security scanner
     g.appendChild(rc.path('M34 -40 L50 -46 L66 -40 Q66 -16 50 -8 Q34 -16 34 -40 Z', ink({ fill: '#2f6f55', fillStyle: 'solid', strokeWidth: 1.2 })));
     el('path', { d: 'M43 -28 l5 5 l9 -11', stroke: CHALK, 'stroke-width': 2.2, fill: 'none', 'stroke-linecap': 'round' }, g);
@@ -307,7 +307,7 @@ const kinds = {
     g.appendChild(rc.polygon([[-78, -66], [-40, -94], [40, -94], [78, -66]], ink({ fill: '#2a4f4d', fillStyle: 'hachure', hachureGap: 4 })));
     for (let i = 0; i < 5; i++) { g.appendChild(rc.arc(-48 + i * 24, -40, 14, 18, Math.PI, Math.PI * 2, false, ink({ strokeWidth: 1 }))); el('rect', { x: -54 + i * 24, y: -40, width: 12, height: 14, fill: LAMP, class: 'win' }, g); }
     g.appendChild(rc.rectangle(-10, -22, 20, 22, ink({ strokeWidth: 1 })));
-    label(g, 0, -72, '52', 'sign-n');
+    label(g, 0, -72, '62', 'sign-n');
     // water tower
     g.appendChild(rc.rectangle(-132, -96, 40, 30, ink({ fill: '#2a4f4d', fillStyle: 'hachure', hachureGap: 4 })));
     g.appendChild(rc.line(-128, -66, -132, 0, ink({ strokeWidth: 1.2 }))); g.appendChild(rc.line(-96, -66, -92, 0, ink({ strokeWidth: 1.2 })));
@@ -544,7 +544,7 @@ async function tour() {
       stationEls[st.id].classList.add('here');
       say(st.tour);
       await wait(st.id === 'kubescape' ? 2800 : 2400, tok);
-      if (st.id === 'kubescape') { sidingG.classList.add('here'); say('On the siding, 18 more wait for review: Kubescape, llm4s, Google ADK, Volcano, Google Cloud and Vercel AI.'); await wait(2600, tok); }
+      if (st.id === 'kubescape') { sidingG.classList.add('here'); say('On the siding, 13 more wait for review: Kubescape, llm4s, Google ADK, Volcano and Google Cloud.'); await wait(2600, tok); }
     }
     say("That's the line. Pick any station to open its ticket.");
     await wait(2600, tok);

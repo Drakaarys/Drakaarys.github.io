@@ -7,9 +7,9 @@ window.STATIONS = [
   { id: 'shed',        name: 'Engine Shed',    x: 95,   y: 325, side: 'up', kind: 'shed',     tour: "The Engine Shed, where this engine was built: B.Tech CSE at IIITM, class of 2028." },
   { id: 'mercor',      name: 'Mercor',         x: 380,  y: 318, side: 'up', kind: 'desk',     tour: "Mercor. I grade LLM answers against rubrics, and write down why." },
   { id: 'villow',      name: 'villow AI',      x: 680,  y: 292, side: 'up', kind: 'tower',    tour: "villow AI, where I intern now. Redis took task routing from 1.2 s to 350 ms." },
-  { id: 'llm4s',       name: 'llm4s Junction', x: 990,  y: 318, side: 'up', kind: 'junction', tour: "llm4s Junction. 52 pull requests merged into an open-source Scala toolkit for agents." },
-  { id: 'kubescape',   name: 'Kubescape',      x: 1240, y: 294, side: 'up', kind: 'scanner',  tour: "Kubescape, the Kubernetes security scanner. 6 pull requests merged today: secrets masked, CVEs found under any name." },
-  { id: 'adk',         name: 'Google ADK',     x: 1290, y: 682, side: 'up', kind: 'adk',      tour: "Google ADK. My fix landed on main: a file name Windows can't store now gets a clear error, not a crash and a 500." },
+  { id: 'llm4s',       name: 'llm4s Junction', x: 990,  y: 318, side: 'up', kind: 'junction', tour: "llm4s Junction. 62 pull requests merged into an open-source Scala toolkit for agents." },
+  { id: 'kubescape',   name: 'Kubescape',      x: 1240, y: 294, side: 'up', kind: 'scanner',  tour: "Kubescape, the Kubernetes security scanner. 13 pull requests merged: secrets masked, CVEs found under any name, Windows paths that resolve." },
+  { id: 'adk',         name: 'Google ADK',     x: 1290, y: 682, side: 'up', kind: 'adk',      tour: "Google ADK. Two fixes landed on main: a file name Windows can't store now gets a clear error, not a crash, a 500 or a silent rename." },
   { id: 'trophy',      name: 'Trophy Halt',    x: 1075, y: 694, side: 'up', kind: 'trophy',   tour: "Trophy Halt: 2nd at VolHack, 4th at AI Builders, 6th at Smart India. LeetCode Knight, Codeforces Specialist." },
   { id: 'intervue',    name: 'InterVue',       x: 860,  y: 684, side: 'up', kind: 'booth',    tour: "InterVue. An AI that interviews you about your own resume. 500+ users so far." },
   { id: 'nova',        name: 'Nova',           x: 650,  y: 698, side: 'up', kind: 'stall',    tour: "Nova. Ask for breakfast for 2 under ₹300 and it fits the cart to your budget." },
@@ -21,23 +21,30 @@ window.STATIONS = [
 window.KUBE = [
   { group: 'Secrets stay secret', prs: [
     { n: 6762, line: 'Passwords passed to sshpass ‑p, ldap* ‑w and sqlcmd or bcp ‑P are masked in what the scanner reports' },
+    { n: 6765, line: 'Passwords in smbclient ‑U user%pass, net ads join and lftp ‑u user,pass are masked too' },
     { n: 6796, line: 'Env values and secrets of a reported PodTemplate are redacted' } ] },
   { group: 'A CVE is found under any of its names', prs: [
     { n: 6819, line: 'A CVE exception now applies when grype reports the match as a GHSA' },
     { n: 6817, line: 'The MCP server finds workloads by a CVE that grype reports under a GHSA' },
     { n: 6818, line: 'The MCP server finds cve_details by a related CVE, in any letter case' } ] },
-  { group: 'More clusters recognized', prs: [
-    { n: 6822, line: 'Alibaba ACK and Tencent TKE Kubernetes versions are recognized' } ] },
+  { group: 'Nothing skipped', prs: [
+    { n: 6822, line: 'Alibaba ACK and Tencent TKE Kubernetes versions are recognized' },
+    { n: 6931, line: 'Image scans now cover the images, pull secrets and platform of a PodTemplate' },
+    { n: 7058, line: 'A policy exclusion drops an object only when its scope is proven, so no false passes' } ] },
+  { group: 'Windows paths that resolve', prs: [
+    { n: 6976, line: 'Scan inputs like \\dir\\app.yaml and D:app.yaml resolve as Windows opens them' },
+    { n: 7000, line: 'A rooted ‑‑fleet‑report path resolves from the drive root, not the working directory' },
+    { n: 6997, line: 'A ‑‑fleet‑report that differs from a per-context report only in case is rejected' },
+    { n: 7086, line: 'The language server publishes diagnostics under the URI the editor opened' } ] },
 ];
 
 // Open pull requests, one wagon each on the siding.
 window.REVIEW = [
-  { repo: 'kubescape/kubescape', short: 'kubescape', n: 2, what: 'Kubernetes security scanner' },
-  { repo: 'llm4s/llm4s', short: 'llm4s', n: 4, what: 'more for the junction' },
-  { repo: 'google/adk-python', short: 'adk', n: 3, what: "Google's Agent Development Kit" },
+  { repo: 'kubescape/kubescape', short: 'kubescape', n: 4, what: 'Kubernetes security scanner' },
+  { repo: 'llm4s/llm4s', short: 'llm4s', n: 1, what: 'more for the junction' },
+  { repo: 'google/adk-python', short: 'adk', n: 2, what: "Google's Agent Development Kit" },
   { repo: 'volcano-sh/volcano', short: 'volcano', n: 3, what: 'batch scheduling on Kubernetes' },
   { repo: 'googleapis/google-cloud-python', short: 'gcloud-py', n: 3, what: "Google Cloud's Python client libraries" },
-  { repo: 'vercel/ai', short: 'vercel/ai', n: 3, what: "Vercel's AI SDK" },
 ];
 
 // The six featured llm4s pull requests (all merged, Dec 2026).

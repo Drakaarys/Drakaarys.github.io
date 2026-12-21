@@ -376,20 +376,41 @@ const ossInit = once(() => {
 S.llm4s = () => ossInit();
 S.siding = () => {};
 S.kubescape = () => {};
-// ---------- Google ADK: the Windows name check from #8696 ----------
+// ---------- Google ADK: the Windows name checks from #8696 and #8732 ----------
 const WIN_BAD = new Set('<>:"|?*'.split('').concat(Array.from({ length: 31 }, (_, i) => String.fromCharCode(i + 1))));
+const WIN_DEV = new Set(['con', 'prn', 'aux', 'nul', ...[1,2,3,4,5,6,7,8,9].flatMap(i => [`com${i}`, `lpt${i}`])]);
 // Python's repr: single quotes, or double quotes when the text has a ' and no "
 const pyRepr = v => { v = v.replace(/\\/g, '\\\\'); return v.includes("'") && !v.includes('"') ? `"${v}"` : "'" + v.replace(/'/g, "\\'") + "'"; };
+// The first part of a name Windows would store under another name, as in #8732
+function winPart(name) {
+  for (const part of name.trim().replace(/\\/g, '/').split('/')) {
+    if (part === '' || part === '.') continue;
+    if (/[. ]$/.test(part)) return { part, kind: 'trail' };
+    if (WIN_DEV.has(part.split('.')[0].replace(/ +$/, '').toLowerCase())) return { part, kind: 'device' };
+  }
+  return null;
+}
 let adkMode = 'before';
 function adkRun() {
   const name = $('#adk-name').value;
   const bad = [...new Set([...name].filter(c => WIN_BAD.has(c)))].sort();
+  const wp = bad.length ? null : winPart(name);
   const call = `artifact_service.save_artifact(..., filename=${esc(pyRepr(name))})`;
+  const fail = `filename ${esc(pyRepr(name))} cannot be stored by FileArtifactService on Windows:`;
   let out;
-  if (!name) out = `<span class="dim">type a file name</span>`;
-  else if (!bad.length) out = `${call}\n<span class="good">saved: no character Windows refuses. Same before and after.</span>`;
-  else if (adkMode === 'before') out = `${call}\n  mkdir(...)\n<span class="bad">OSError: [WinError 123] The filename, directory name, or volume label syntax is incorrect</span>\n<span class="warn">API server: 500 Internal Server Error</span>\n<span class="dim">nothing tells you it was the ${esc(bad.join(''))}</span>`;
-  else out = `${call}\n<span class="good">InputValidationError: filename ${esc(pyRepr(name))} cannot be stored by FileArtifactService on Windows: it contains ${esc(pyRepr(bad.join('')))}, which Windows does not allow in file names.</span>\n<span class="dim">raised before anything touches the disk</span>`;
+  if (!name.trim()) out = `<span class="dim">type a file name</span>`;
+  else if (bad.length) {
+    if (adkMode === 'before') out = `${call}\n  mkdir(...)\n<span class="bad">OSError: [WinError 123] The filename, directory name, or volume label syntax is incorrect</span>\n<span class="warn">API server: 500 Internal Server Error</span>\n<span class="dim">nothing tells you it was the ${esc(bad.join(''))}</span>`;
+    else out = `${call}\n<span class="good">InputValidationError: ${fail} it contains ${esc(pyRepr(bad.join('')))}, which Windows does not allow in file names.</span>\n<span class="dim">raised before anything touches the disk (#8696)</span>`;
+  } else if (wp && adkMode === 'before') {
+    out = wp.kind === 'trail'
+      ? `${call}\n<span class="warn">saved, but as ${esc(pyRepr(wp.part.replace(/[. ]+$/, '')))}: Windows dropped the trailing dot or space</span>\n<span class="bad">it now shares a file with that name, and nothing says so</span>`
+      : `${call}\n<span class="warn">"saved", but ${esc(pyRepr(wp.part))} opens the ${esc(wp.part.split('.')[0].toUpperCase())} device, not a file</span>\n<span class="bad">the bytes never reach the disk, and nothing says so</span>`;
+  } else if (wp) {
+    out = `${call}\n<span class="good">InputValidationError: filename ${esc(pyRepr(name.trim()))} cannot be stored by FileArtifactService on Windows: ${wp.kind === 'trail'
+      ? `the part ${esc(pyRepr(wp.part))} ends in a dot or space, which Windows drops, so it would be stored under another name.`
+      : `${esc(pyRepr(wp.part))} is a reserved device name.`}</span>\n<span class="dim">raised before anything touches the disk (#8732)</span>`;
+  } else out = `${call}\n<span class="good">saved: Windows stores this name as given. Same before and after.</span>`;
   $('#adk-out').innerHTML = out;
 }
 const adkInit = once(() => {
