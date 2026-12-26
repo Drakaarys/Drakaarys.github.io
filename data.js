@@ -6,7 +6,7 @@ window.RESUME_URL = '';
 window.STATIONS = [
   { id: 'shed',        name: 'Engine Shed',    x: 95,   y: 325, side: 'up', kind: 'shed',     tour: "The Engine Shed, where this engine was built: B.Tech CSE at IIITM, class of 2028." },
   { id: 'mercor',      name: 'Mercor',         x: 380,  y: 318, side: 'up', kind: 'desk',     tour: "Mercor. I grade LLM answers against rubrics, and write down why." },
-  { id: 'villow',      name: 'villow AI',      x: 680,  y: 292, side: 'up', kind: 'tower',    tour: "villow AI, where I intern now. Redis took task routing from 1.2 s to 350 ms." },
+  { id: 'villow',      name: 'villow AI',      x: 680,  y: 292, side: 'up', kind: 'tower',    tour: "villow AI, where I interned from August to December. Redis took task routing from 1.2 s to 350 ms." },
   { id: 'llm4s',       name: 'llm4s Junction', x: 990,  y: 318, side: 'up', kind: 'junction', tour: "llm4s Junction. 76 pull requests merged into an open-source Scala toolkit for agents." },
   { id: 'kubescape',   name: 'Kubescape',      x: 1240, y: 294, side: 'up', kind: 'scanner',  tour: "Kubescape, the Kubernetes security scanner. 18 pull requests merged: secrets masked, CVEs found under any name, RBAC read like Kubernetes reads it, Windows paths that resolve." },
   { id: 'adk',         name: 'Google ADK',     x: 1290, y: 682, side: 'up', kind: 'adk',      tour: "Google ADK. Two fixes landed on main: a file name Windows can't store now gets a clear error, not a crash, a 500 or a silent rename." },
