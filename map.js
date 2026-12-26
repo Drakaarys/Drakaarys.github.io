@@ -495,7 +495,8 @@ function fromHash(first) {
 }
 window.addEventListener('hashchange', () => fromHash(false));
 window.addEventListener('popstate', () => fromHash(false));
-fromHash(true);
+// Wait until scenes.js has loaded too, so a shared link like #kubescape can open its scene.
+document.addEventListener('DOMContentLoaded', () => fromHash(true));
 
 const closeScene = () => { if (location.hash) history.pushState(null, '', location.pathname + location.search); hideScene(); };
 document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', closeScene));
@@ -564,8 +565,31 @@ document.querySelectorAll('.copy-btn').forEach(b => b.addEventListener('click', 
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const openUrl = r => `https://github.com/${r.repo}/pulls?q=is%3Apr+is%3Aopen+author%3ADrakaarys`;
 const kubeUrl = n => `https://github.com/kubescape/kubescape/pull/${n}`;
-G('kube-list').innerHTML = window.KUBE.map(g => `<li><h4>${esc(g.group)}</h4><ul>${g.prs.map(p => `<li><a href="${kubeUrl(p.n)}" target="_blank" rel="noopener"><span class="t-num">#${p.n}</span>${esc(p.line)}</a></li>`).join('')}</ul></li>`).join('');
-G('tt-kube').innerHTML = window.KUBE.flatMap(g => g.prs).map(p => `<li><a href="${kubeUrl(p.n)}" target="_blank" rel="noopener"><span class="t-num">#${p.n}</span><span class="t-line">${esc(p.line)}</span><small>kubescape</small></a></li>`).join('');
+// Kubescape: three pull requests up front, the rest behind a "Show more" button.
+const kubeAll = window.KUBE.flatMap(g => g.prs);
+const kubeTop = (window.KUBE_TOP || []).map(n => kubeAll.find(p => p.n === n)).filter(Boolean);
+const kubeRest = window.KUBE.map(g => ({ group: g.group, prs: g.prs.filter(p => !kubeTop.includes(p)) })).filter(g => g.prs.length);
+const kubeRestCount = kubeRest.reduce((t, g) => t + g.prs.length, 0);
+const kubeLi = p => `<li><a href="${kubeUrl(p.n)}" target="_blank" rel="noopener"><span class="t-num">#${p.n}</span>${esc(p.line)}</a></li>`;
+const kubeTag = p => `<li><a href="${kubeUrl(p.n)}" target="_blank" rel="noopener"><span class="t-num">#${p.n}</span><span class="t-line">${esc(p.line)}</span><small>kubescape</small></a></li>`;
+G('kube-list').innerHTML = `<li><h4>Three favourites</h4><ul>${kubeTop.map(kubeLi).join('')}</ul></li>`
+  + kubeRest.map(g => `<li class="kube-extra" hidden><h4>${esc(g.group)}</h4><ul>${g.prs.map(kubeLi).join('')}</ul></li>`).join('');
+G('tt-kube').innerHTML = kubeTop.map(kubeTag).join('')
+  + kubeRest.flatMap(g => g.prs).map(p => kubeTag(p).replace('<li>', '<li class="kube-extra" hidden>')).join('');
+['kube-list', 'tt-kube'].forEach(id => {
+  const list = G(id);
+  if (!kubeRestCount) return;
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'show-more'; btn.setAttribute('aria-expanded', 'false');
+  btn.textContent = `Show ${kubeRestCount} more`;
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    list.querySelectorAll('.kube-extra').forEach(li => { li.hidden = !open; });
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? 'Show fewer' : `Show ${kubeRestCount} more`;
+  });
+  list.after(btn);
+});
 G('siding-list').innerHTML = window.REVIEW.map(r => `<li><a href="${openUrl(r)}" target="_blank" rel="noopener"><b>${r.n}</b><span>${esc(r.repo)}</span><small>${esc(r.what)}</small></a></li>`).join('');
 G('tt-wagons').innerHTML = window.REVIEW.map(r => `<li><a href="${openUrl(r)}" target="_blank" rel="noopener"><b>${r.n}</b>${esc(r.repo)}</a></li>`).join('');
 G('tt-tags').innerHTML = window.PRS.map(p => `<li><a href="https://github.com/llm4s/llm4s/pull/${p.n}" target="_blank" rel="noopener"><span class="t-num">#${p.n}</span><span class="t-line">${p.line}</span><small>${p.short}</small></a></li>`).join('');

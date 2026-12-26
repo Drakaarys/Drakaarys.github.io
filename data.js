@@ -45,6 +45,9 @@ window.KUBE = [
     { n: 7160, line: 'kubescape fix checks a Helm render against the resource as the scan cleaned it, so values files get written' } ] },
 ];
 
+// The three Kubescape pull requests shown first. The rest sit behind "Show more".
+window.KUBE_TOP = [6796, 7150, 6819];
+
 // Open pull requests, one wagon each on the siding.
 window.REVIEW = [
   { repo: 'kubescape/kubescape', short: 'kubescape', n: 7, what: 'Kubernetes security scanner' },
