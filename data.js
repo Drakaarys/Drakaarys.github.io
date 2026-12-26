@@ -7,8 +7,8 @@ window.STATIONS = [
   { id: 'shed',        name: 'Engine Shed',    x: 95,   y: 325, side: 'up', kind: 'shed',     tour: "The Engine Shed, where this engine was built: B.Tech CSE at IIITM, class of 2028." },
   { id: 'mercor',      name: 'Mercor',         x: 380,  y: 318, side: 'up', kind: 'desk',     tour: "Mercor. I grade LLM answers against rubrics, and write down why." },
   { id: 'villow',      name: 'villow AI',      x: 680,  y: 292, side: 'up', kind: 'tower',    tour: "villow AI, where I intern now. Redis took task routing from 1.2 s to 350 ms." },
-  { id: 'llm4s',       name: 'llm4s Junction', x: 990,  y: 318, side: 'up', kind: 'junction', tour: "llm4s Junction. 62 pull requests merged into an open-source Scala toolkit for agents." },
-  { id: 'kubescape',   name: 'Kubescape',      x: 1240, y: 294, side: 'up', kind: 'scanner',  tour: "Kubescape, the Kubernetes security scanner. 13 pull requests merged: secrets masked, CVEs found under any name, Windows paths that resolve." },
+  { id: 'llm4s',       name: 'llm4s Junction', x: 990,  y: 318, side: 'up', kind: 'junction', tour: "llm4s Junction. 76 pull requests merged into an open-source Scala toolkit for agents." },
+  { id: 'kubescape',   name: 'Kubescape',      x: 1240, y: 294, side: 'up', kind: 'scanner',  tour: "Kubescape, the Kubernetes security scanner. 18 pull requests merged: secrets masked, CVEs found under any name, RBAC read like Kubernetes reads it, Windows paths that resolve." },
   { id: 'adk',         name: 'Google ADK',     x: 1290, y: 682, side: 'up', kind: 'adk',      tour: "Google ADK. Two fixes landed on main: a file name Windows can't store now gets a clear error, not a crash, a 500 or a silent rename." },
   { id: 'trophy',      name: 'Trophy Halt',    x: 1075, y: 694, side: 'up', kind: 'trophy',   tour: "Trophy Halt: 2nd at VolHack, 4th at AI Builders, 6th at Smart India. LeetCode Knight, Codeforces Specialist." },
   { id: 'intervue',    name: 'InterVue',       x: 860,  y: 684, side: 'up', kind: 'booth',    tour: "InterVue. An AI that interviews you about your own resume. 500+ users so far." },
@@ -17,7 +17,7 @@ window.STATIONS = [
   { id: 'terminus',    name: 'Say hi',         x: 160,  y: 696, side: 'up', kind: 'postbox',  tour: "End of the line. sharmanant06@gmail.com" },
 ];
 
-// Kubescape pull requests merged on Dec 16 2026, grouped by what they fixed.
+// Kubescape pull requests merged Dec 16 to 22 2026, grouped by what they fixed.
 window.KUBE = [
   { group: 'Secrets stay secret', prs: [
     { n: 6762, line: 'Passwords passed to sshpass ‑p, ldap* ‑w and sqlcmd or bcp ‑P are masked in what the scanner reports' },
@@ -35,14 +35,20 @@ window.KUBE = [
     { n: 6976, line: 'Scan inputs like \\dir\\app.yaml and D:app.yaml resolve as Windows opens them' },
     { n: 7000, line: 'A rooted ‑‑fleet‑report path resolves from the drive root, not the working directory' },
     { n: 6997, line: 'A ‑‑fleet‑report that differs from a per-context report only in case is rejected' },
-    { n: 7086, line: 'The language server publishes diagnostics under the URI the editor opened' } ] },
+    { n: 7086, line: 'The language server publishes diagnostics under the URI the editor opened' },
+    { n: 7127, line: 'Every report format writes source paths with forward slashes, on Windows too' } ] },
+  { group: 'RBAC read the way Kubernetes reads it', prs: [
+    { n: 7150, line: 'The attack-scenario engine matches an empty resourceNames entry as the RBAC authorizer does' },
+    { n: 7151, line: 'Blast-radius ranking in what_to_fix_first matches it the same way' } ] },
+  { group: 'Reports you can trust', prs: [
+    { n: 7059, line: 'The same scan writes priority vectors in the same order, so reports diff cleanly' },
+    { n: 7160, line: 'kubescape fix checks a Helm render against the resource as the scan cleaned it, so values files get written' } ] },
 ];
 
 // Open pull requests, one wagon each on the siding.
 window.REVIEW = [
-  { repo: 'kubescape/kubescape', short: 'kubescape', n: 4, what: 'Kubernetes security scanner' },
-  { repo: 'llm4s/llm4s', short: 'llm4s', n: 1, what: 'more for the junction' },
-  { repo: 'google/adk-python', short: 'adk', n: 2, what: "Google's Agent Development Kit" },
+  { repo: 'kubescape/kubescape', short: 'kubescape', n: 7, what: 'Kubernetes security scanner' },
+  { repo: 'google/adk-python', short: 'adk', n: 6, what: "Google's Agent Development Kit" },
   { repo: 'volcano-sh/volcano', short: 'volcano', n: 3, what: 'batch scheduling on Kubernetes' },
   { repo: 'googleapis/google-cloud-python', short: 'gcloud-py', n: 3, what: "Google Cloud's Python client libraries" },
 ];

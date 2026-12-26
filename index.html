@@ -289,10 +289,10 @@
     <div class="grid">
       <div class="copy">
         <h2 id="t-llm4s">llm4s Junction</h2>
-        <p class="when"><b>62</b> pull requests merged into <a href="https://github.com/llm4s/llm4s" target="_blank" rel="noopener">llm4s</a>, an open-source Scala toolkit for LLM apps and agents</p>
+        <p class="when"><b>76</b> pull requests merged into <a href="https://github.com/llm4s/llm4s" target="_blank" rel="noopener">llm4s</a>, an open-source Scala toolkit for LLM apps and agents</p>
         <p>Each fix starts from a test that fails on main. Six of them are below, each with a small before and after you can run.</p>
         <div class="platforms" role="tablist" aria-label="Featured pull requests" id="oss-tabs"></div>
-        <p class="links"><a href="https://github.com/llm4s/llm4s/pulls?q=is%3Apr+is%3Amerged+author%3ADrakaarys" target="_blank" rel="noopener">See all 62 merged, +56 more</a></p>
+        <p class="links"><a href="https://github.com/llm4s/llm4s/pulls?q=is%3Apr+is%3Amerged+author%3ADrakaarys" target="_blank" rel="noopener">See all 76 merged, +70 more</a></p>
       </div>
       <div class="stage" id="oss-stage"></div>
     </div>
@@ -305,9 +305,9 @@
     <div class="grid">
       <div class="copy">
         <h2 id="t-kube">Kubescape</h2>
-        <p class="when"><b>13</b> pull requests merged into <a href="https://github.com/kubescape/kubescape" target="_blank" rel="noopener">Kubescape</a>, a CNCF security scanner for Kubernetes</p>
-        <p>The watchtower's job is to find what's wrong in a cluster without leaking anything while it looks. My fixes keep secrets out of its reports, make sure a vulnerability is caught whichever name the database gives it, and make Windows paths and editor diagnostics land where they should.</p>
-        <p>All thirteen merged between Dec 16 and Dec 19, 2026. Four more are in review.</p>
+        <p class="when"><b>18</b> pull requests merged into <a href="https://github.com/kubescape/kubescape" target="_blank" rel="noopener">Kubescape</a>, a CNCF security scanner for Kubernetes</p>
+        <p>The watchtower's job is to find what's wrong in a cluster without leaking anything while it looks. My fixes keep secrets out of its reports, make sure a vulnerability is caught whichever name the database gives it, read RBAC the way Kubernetes does, keep reports stable and portable, and make Windows paths and editor diagnostics land where they should.</p>
+        <p>All eighteen merged between Dec 16 and Dec 22, 2026. Seven more are in review.</p>
         <p class="links"><a href="https://github.com/kubescape/kubescape/pulls?q=is%3Apr+author%3ADrakaarys" target="_blank" rel="noopener">See them on GitHub</a></p>
       </div>
       <div class="stage">
@@ -327,7 +327,7 @@
         <p>ADK can save an agent's artifacts as files on disk. On Windows, an app name, user id, session id or file name with a character like <code>:</code> or <code>|</code> got all the way to <code>mkdir</code> and failed there with a bare <code>OSError</code>. The API server reported that as an internal error.</p>
         <p>Now the service checks first and raises an <code>InputValidationError</code> that names the bad character. Other systems allow those characters, so nothing changes there. The fix came with 98 lines of tests.</p>
         <p>The second fix closes what Windows does quietly: it drops a trailing dot or space, so <code>notes.</code> and <code>notes</code> became one file, and a name like <code>con.txt</code> opens the console device instead of a file. Both are now rejected with a clear reason.</p>
-        <p>Google merges ADK through its own import bot, so they landed on main as commits <a href="https://github.com/google/adk-python/commit/038cbc2" target="_blank" rel="noopener">038cbc2</a> and <a href="https://github.com/google/adk-python/commit/13e808d" target="_blank" rel="noopener">13e808d</a>. Two more of mine are in review there.</p>
+        <p>Google merges ADK through its own import bot, so they landed on main as commits <a href="https://github.com/google/adk-python/commit/038cbc2" target="_blank" rel="noopener">038cbc2</a> and <a href="https://github.com/google/adk-python/commit/13e808d" target="_blank" rel="noopener">13e808d</a>. Six more of mine are in review there.</p>
         <p class="links"><a href="https://github.com/google/adk-python/pull/8696" target="_blank" rel="noopener">Read #8696</a> <a href="https://github.com/google/adk-python/pull/8732" target="_blank" rel="noopener">and #8732</a></p>
       </div>
       <div class="stage">
@@ -358,7 +358,7 @@
     <div class="grid">
       <div class="copy">
         <h2 id="t-siding">Waiting at the signal</h2>
-        <p class="when"><b>13</b> pull requests in review</p>
+        <p class="when"><b>19</b> pull requests in review</p>
         <p>Two wagons already left: <a href="https://github.com/google/adk-python/pull/8696" target="_blank" rel="noopener">google/adk-python#8696</a> and <a href="https://github.com/google/adk-python/pull/8732" target="_blank" rel="noopener">#8732</a> landed on ADK's main branch.</p>
         <p>Vercel's maintainers shipped their own fixes for my three <a href="https://github.com/vercel/ai/pulls?q=is%3Apr+author%3ADrakaarys" target="_blank" rel="noopener">Vercel AI SDK</a> pull requests and thanked me in each commit, so those left the siding too.</p>
         <p>These wagons are coupled and waiting for the signal to turn green. Each wagon opens its open pull requests on GitHub.</p>
@@ -406,7 +406,7 @@
       <ul class="dots">
         <li>Rating LLM answers as an AI training contractor at Mercor.</li>
         <li>Interning at villow AI, on the web layer of an agent orchestrator.</li>
-        <li>77 pull requests merged: 62 into llm4s, 13 into Kubescape and 2 into Google ADK. 13 more in review at Kubescape, llm4s, Google ADK, Volcano and Google Cloud Python.</li>
+        <li>96 pull requests merged: 76 into llm4s, 18 into Kubescape and 2 into Google ADK. 19 more in review at Kubescape, Google ADK, Volcano and Google Cloud Python.</li>
         <li>Vercel shipped fixes for three AI SDK bugs I reported and diagnosed, crediting me.</li>
       </ul>
     </div>
@@ -446,7 +446,7 @@
   <section class="stop" aria-labelledby="tt-oss">
     <h3 class="sign" id="tt-oss"><span>Open source</span></h3>
     <div class="note oss-head">
-      <p class="big"><b>77</b> merged<span>62 into <a href="https://github.com/llm4s/llm4s" target="_blank" rel="noopener">llm4s</a>, an open-source Scala toolkit for LLM apps and agents, 6 into <a href="https://github.com/kubescape/kubescape" target="_blank" rel="noopener">Kubescape</a>, a CNCF security scanner for Kubernetes, and 2 into <a href="https://github.com/google/adk-python" target="_blank" rel="noopener">Google ADK</a>, Google's Agent Development Kit. Vercel also shipped fixes for three bugs I reported and diagnosed in its <a href="https://github.com/vercel/ai/pulls?q=is%3Apr+author%3ADrakaarys" target="_blank" rel="noopener">AI SDK</a>, crediting me. <a href="#llm4s">Run the demos on the map.</a></span></p>
+      <p class="big"><b>96</b> merged<span>76 into <a href="https://github.com/llm4s/llm4s" target="_blank" rel="noopener">llm4s</a>, an open-source Scala toolkit for LLM apps and agents, 18 into <a href="https://github.com/kubescape/kubescape" target="_blank" rel="noopener">Kubescape</a>, a CNCF security scanner for Kubernetes, and 2 into <a href="https://github.com/google/adk-python" target="_blank" rel="noopener">Google ADK</a>, Google's Agent Development Kit. Vercel also shipped fixes for three bugs I reported and diagnosed in its <a href="https://github.com/vercel/ai/pulls?q=is%3Apr+author%3ADrakaarys" target="_blank" rel="noopener">AI SDK</a>, crediting me. <a href="#llm4s">Run the demos on the map.</a></span></p>
     </div>
     <article class="feature">
       <p class="stamp live">landed on main</p>
@@ -457,8 +457,8 @@
     </article>
     <p class="sub-sign llm">llm4s, six favourites</p>
     <ul class="luggage" id="tt-tags"></ul>
-    <p class="more"><a href="https://github.com/llm4s/llm4s/pulls?q=is%3Apr+is%3Amerged+author%3ADrakaarys" target="_blank" rel="noopener">+56 more merged in llm4s</a></p>
-    <p class="sub-sign kube">Kubescape, thirteen merged Dec 16 to 19</p>
+    <p class="more"><a href="https://github.com/llm4s/llm4s/pulls?q=is%3Apr+is%3Amerged+author%3ADrakaarys" target="_blank" rel="noopener">+70 more merged in llm4s</a></p>
+    <p class="sub-sign kube">Kubescape, eighteen merged Dec 16 to 22</p>
     <ul class="luggage kube" id="tt-kube"></ul>
     <p class="sub-sign">waiting at the signal, in review</p>
     <ul class="wagon-row" id="tt-wagons"></ul>
