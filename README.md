@@ -6,12 +6,12 @@ Click a station on the map and the train rides there and opens its ticket. Or sc
 
 ## Open source
 
-96 pull requests merged so far, and 19 more in review:
+114 pull requests merged so far, and 28 more in review:
 
-- **76 into [llm4s](https://github.com/llm4s/llm4s/pulls?q=is%3Apr+is%3Amerged+author%3ADrakaarys)**, an open-source Scala toolkit for LLM apps and agents
-- **18 into [Kubescape](https://github.com/kubescape/kubescape/pulls?q=is%3Apr+is%3Amerged+author%3ADrakaarys)**, a CNCF security scanner for Kubernetes
+- **86 into [llm4s](https://github.com/llm4s/llm4s/pulls?q=is%3Apr+is%3Amerged+author%3ADrakaarys)**, an open-source Scala toolkit for LLM apps and agents
+- **26 into [Kubescape](https://github.com/kubescape/kubescape/pulls?q=is%3Apr+is%3Amerged+author%3ADrakaarys)**, a CNCF security scanner for Kubernetes
 - **2 into [Google ADK](https://github.com/google/adk-python)**, Google's Agent Development Kit
-- **In review:** Kubescape, Google ADK, Volcano and Google Cloud Python
+- **In review:** llm4s, Google ADK, Kubescape, Volcano, Google Cloud Python, Anthropic buffa, NVIDIA NeMo and Vercel AI SDK
 
 ## Editing
 

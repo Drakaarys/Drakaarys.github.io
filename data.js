@@ -7,8 +7,8 @@ window.STATIONS = [
   { id: 'shed',        name: 'Engine Shed',    x: 95,   y: 325, side: 'up', kind: 'shed',     tour: "The Engine Shed, where this engine was built: B.Tech CSE at IIITM, class of 2028." },
   { id: 'mercor',      name: 'Mercor',         x: 380,  y: 318, side: 'up', kind: 'desk',     tour: "Mercor. I grade LLM answers against rubrics, and write down why." },
   { id: 'villow',      name: 'villow AI',      x: 680,  y: 292, side: 'up', kind: 'tower',    tour: "villow AI, where I interned from August to December. Redis took task routing from 1.2 s to 350 ms." },
-  { id: 'llm4s',       name: 'llm4s Junction', x: 990,  y: 318, side: 'up', kind: 'junction', tour: "llm4s Junction. 76 pull requests merged into an open-source Scala toolkit for agents." },
-  { id: 'kubescape',   name: 'Kubescape',      x: 1240, y: 294, side: 'up', kind: 'scanner',  tour: "Kubescape, the Kubernetes security scanner. 18 pull requests merged: secrets masked, CVEs found under any name, RBAC read like Kubernetes reads it, Windows paths that resolve." },
+  { id: 'llm4s',       name: 'llm4s Junction', x: 990,  y: 318, side: 'up', kind: 'junction', tour: "llm4s Junction. 86 pull requests merged into an open-source Scala toolkit for agents." },
+  { id: 'kubescape',   name: 'Kubescape',      x: 1240, y: 294, side: 'up', kind: 'scanner',  tour: "Kubescape, the Kubernetes security scanner. 26 pull requests merged: secrets masked, CVEs found under any name, RBAC read like Kubernetes reads it, Windows paths that resolve." },
   { id: 'adk',         name: 'Google ADK',     x: 1290, y: 682, side: 'up', kind: 'adk',      tour: "Google ADK. Two fixes landed on main: a file name Windows can't store now gets a clear error, not a crash, a 500 or a silent rename." },
   { id: 'trophy',      name: 'Trophy Halt',    x: 1075, y: 694, side: 'up', kind: 'trophy',   tour: "Trophy Halt: 2nd at VolHack, 4th at AI Builders, 6th at Smart India. LeetCode Knight, Codeforces Specialist." },
   { id: 'intervue',    name: 'InterVue',       x: 860,  y: 684, side: 'up', kind: 'booth',    tour: "InterVue. An AI that interviews you about your own resume. 500+ users so far." },
@@ -17,7 +17,7 @@ window.STATIONS = [
   { id: 'terminus',    name: 'Say hi',         x: 160,  y: 696, side: 'up', kind: 'postbox',  tour: "End of the line. sharmanant06@gmail.com" },
 ];
 
-// Kubescape pull requests merged Dec 16 to 22 2026, grouped by what they fixed.
+// Kubescape pull requests merged Dec 16 to 30 2026, grouped by what they fixed.
 window.KUBE = [
   { group: 'Secrets stay secret', prs: [
     { n: 6762, line: 'Passwords passed to sshpass ‑p, ldap* ‑w and sqlcmd or bcp ‑P are masked in what the scanner reports' },
@@ -39,10 +39,19 @@ window.KUBE = [
     { n: 7127, line: 'Every report format writes source paths with forward slashes, on Windows too' } ] },
   { group: 'RBAC read the way Kubernetes reads it', prs: [
     { n: 7150, line: 'The attack-scenario engine matches an empty resourceNames entry as the RBAC authorizer does' },
-    { n: 7151, line: 'Blast-radius ranking in what_to_fix_first matches it the same way' } ] },
+    { n: 7151, line: 'Blast-radius ranking in what_to_fix_first matches it the same way' },
+    { n: 7566, line: 'Aggregated ClusterRoles are checked with the rules they collect' } ] },
   { group: 'Reports you can trust', prs: [
     { n: 7059, line: 'The same scan writes priority vectors in the same order, so reports diff cleanly' },
-    { n: 7160, line: 'kubescape fix checks a Helm render against the resource as the scan cleaned it, so values files get written' } ] },
+    { n: 7160, line: 'kubescape fix checks a Helm render against the resource as the scan cleaned it, so values files get written' },
+    { n: 7698, line: 'One .nan or .inf in a manifest no longer hides every finding' },
+    { n: 7389, line: 'A CVE matched at several locations is one entry in gitlab-sast image reports' },
+    { n: 7380, line: 'Each Ingress host is reported once per Service' },
+    { n: 7378, line: 'SARIF reports one edit as one fix, not one per changed region' } ] },
+  { group: 'kubescape fix edits the right place', prs: [
+    { n: 7376, line: 'Fixes apply to label and annotation keys written in brackets' },
+    { n: 7377, line: 'It finds where a multiline scalar ends before inserting after it' },
+    { n: 7379, line: 'A list manifest with a single item is skipped instead of failing' } ] },
 ];
 
 // The three Kubescape pull requests shown first. The rest sit behind "Show more".
@@ -50,10 +59,14 @@ window.KUBE_TOP = [6796, 7150, 6819];
 
 // Open pull requests, one wagon each on the siding.
 window.REVIEW = [
-  { repo: 'kubescape/kubescape', short: 'kubescape', n: 7, what: 'Kubernetes security scanner' },
+  { repo: 'llm4s/llm4s', short: 'llm4s', n: 6, what: 'Scala toolkit for LLM apps and agents' },
+  { repo: 'kubescape/kubescape', short: 'kubescape', n: 5, what: 'Kubernetes security scanner' },
   { repo: 'google/adk-python', short: 'adk', n: 6, what: "Google's Agent Development Kit" },
   { repo: 'volcano-sh/volcano', short: 'volcano', n: 3, what: 'batch scheduling on Kubernetes' },
   { repo: 'googleapis/google-cloud-python', short: 'gcloud-py', n: 3, what: "Google Cloud's Python client libraries" },
+  { repo: 'anthropics/buffa', short: 'buffa', n: 2, what: "Anthropic's Rust Protocol Buffers library" },
+  { repo: 'NVIDIA-NeMo/Speech', short: 'nemo', n: 2, what: "NVIDIA NeMo's speech AI toolkit" },
+  { repo: 'vercel/ai', short: 'vercel-ai', n: 1, what: 'TypeScript toolkit for AI apps' },
 ];
 
 // The six featured llm4s pull requests (all merged, Dec 2026).
